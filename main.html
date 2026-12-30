@@ -1,0 +1,4411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Wmart - Belanja Modern &amp; Hemat</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 Free CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    :root {
+      --wmart-dark: #1D4ED8;
+      --wmart: #1E90FF;
+      --wmart-bright: #00BFFF;
+      --wmart-amber: #FBBF24;
+      --wmart-soft: #EFF6FF;
+      --wmart-teal: #0284C7;
+      --slate-900: #0F172A;
+      --slate-800: #1E293B;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --slate-400: #94A3B8;
+      --slate-300: #CBD5E1;
+      --slate-200: #E2E8F0;
+      --slate-100: #F1F5F9;
+      --rose-600: #E11D48;
+      --rose-500: #F43F5E;
+      --rose-100: #FFE4E6;
+      --amber-400: #FBBF24;
+      --amber-300: #FDE047;
+      --shadow-soft: 0 10px 28px -8px rgba(194, 65, 12, 0.14);
+      --shadow-card: 0 6px 20px -6px rgba(15, 23, 42, 0.08);
+      --shadow-product: 0 10px 24px -8px rgba(15, 23, 42, 0.14);
+      --shadow-nav: 0 -8px 28px rgba(15, 23, 42, 0.07);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(30, 144, 255, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 88% 20%, rgba(0, 191, 255, 0.24) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(37, 99, 235, 0.16) 0%, transparent 45%),
+        linear-gradient(135deg, #EFF6FF 0%, #E0F2FE 48%, #DBEAFE 100%);
+      color: var(--slate-800);
+      overflow-x: clip;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-y: auto;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        padding: 24px 16px 0;
+      }
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Keyframes */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(1.8deg); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(6px) rotate(-2deg); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes badgePulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.45); }
+      50% { transform: scale(1.06); box-shadow: 0 0 0 5px rgba(225, 29, 72, 0); }
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      100% { transform: translateX(220%) skewX(-20deg); }
+    }
+
+    @keyframes barShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    @keyframes boltFlash {
+      0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 0px #FDE047); }
+      50% { transform: scale(1.22) rotate(-10deg); filter: drop-shadow(0 0 6px #FDE047); }
+    }
+
+    @keyframes tickPop {
+      0% { transform: translateY(-4px) scale(1.08); opacity: 0.7; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    @keyframes colonBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    @keyframes eyeOpenState {
+      0%, 78%, 94%, 100% { opacity: 1; transform: scaleY(1); }
+      82%, 90% { opacity: 0; transform: scaleY(0.1); }
+    }
+
+    @keyframes eyeWinkState {
+      0%, 78%, 94%, 100% { opacity: 0; transform: scaleY(0.2); }
+      82%, 90% { opacity: 1; transform: scaleY(1); }
+    }
+
+    @keyframes micPulse {
+      0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.55); transform: scale(1); }
+      70% { box-shadow: 0 0 0 12px rgba(249, 115, 22, 0); transform: scale(1.1); }
+      100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); transform: scale(1); }
+    }
+
+    @keyframes iconBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-4px) scale(1.08); }
+      70% { transform: translateY(0) scale(0.97); }
+    }
+
+    @keyframes cartPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.35); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes gridCardEnter {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .animate-float-slow { animation: floatSlow 4.2s ease-in-out infinite; }
+    .animate-float-reverse { animation: floatReverse 4.8s ease-in-out infinite; }
+    .animate-fade-in-up { animation: fadeInUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.16s; }
+    .delay-3 { animation-delay: 0.24s; }
+    .delay-4 { animation-delay: 0.32s; }
+    .animate-badge-pulse { animation: badgePulse 2s ease-in-out infinite; }
+    .animate-bolt { animation: boltFlash 1.4s ease-in-out infinite; }
+    .animate-colon { animation: colonBlink 1s ease-in-out infinite; }
+    .tick-pop { animation: tickPop 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    .animate-cart-pop { animation: cartPop 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .cat-eye-open {
+      transform-origin: 98px 84px;
+      animation: eyeOpenState 3.8s ease-in-out infinite;
+    }
+
+    .cat-eye-wink {
+      transform-origin: 98px 84px;
+      animation: eyeWinkState 3.8s ease-in-out infinite;
+    }
+
+      .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background: #F8FAFC;
+      box-shadow: 0 24px 60px -15px rgba(29, 78, 216, 0.26);
+      overflow-x: visible;
+      /* ganti dari clip agar sticky tidak terputus */
+      display: flex;
+      flex-direction: column;
+    }
+    
+    @media (min-width: 640px) {
+      .app-shell {
+        min-height: calc(100vh - 48px);
+        border-radius: 34px;
+      }
+    }
+
+    /* Header */
+    .wmart-header {
+      position: relative;
+      background:
+        radial-gradient(circle at 86% 20%, rgba(255, 255, 255, 0.26) 0%, transparent 44%),
+        linear-gradient(135deg, #0F52BA 0%, #1E90FF 48%, #00BFFF 82%, #38BDF8 100%);
+      color: #FFFFFF;
+      padding: 20px 16px 64px;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .wmart-header {
+        border-top-left-radius: 34px;
+        border-top-right-radius: 34px;
+      }
+    }
+
+    .header-orb-1 {
+      position: absolute;
+      top: -48px;
+      right: -48px;
+      width: 192px;
+      height: 192px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.2);
+      filter: blur(20px);
+      pointer-events: none;
+    }
+
+    .header-orb-2 {
+      position: absolute;
+      top: 56px;
+      left: -40px;
+      width: 144px;
+      height: 144px;
+      border-radius: 9999px;
+      background: rgba(253, 230, 138, 0.25);
+      filter: blur(14px);
+      pointer-events: none;
+    }
+
+    .header-orb-3 {
+      position: absolute;
+      bottom: 0;
+      right: 56px;
+      width: 128px;
+      height: 96px;
+      border-radius: 9999px;
+      background: rgba(14, 165, 233, 0.34);
+      pointer-events: none;
+    }
+
+    .top-bar {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.2s ease;
+    }
+    .brand-link:hover { opacity: 0.95; }
+
+    .brand-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      color: var(--wmart);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 18px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      transform: rotate(-6deg);
+    }
+
+    .brand-name {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .icon-btn:active { transform: scale(0.9); }
+
+    .icon-btn.menu-btn {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .icon-btn.menu-btn:hover { background: rgba(255, 255, 255, 0.35); }
+
+    .badge-count {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 9999px;
+      background: var(--rose-600);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--wmart);
+    }
+
+    .search-pill {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      width: 70%;
+      background: #FFFFFF;
+      border-radius: 9999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      padding: 10px 14px;
+      transition: box-shadow 0.25s ease;
+    }
+    .search-pill:focus-within {
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.4), 0 6px 16px rgba(0, 0, 0, 0.14);
+    }
+
+    .search-pill i.fa-magnifying-glass {
+      color: var(--slate-400);
+      font-size: 16px;
+      margin-right: 10px;
+    }
+
+    .search-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--slate-800);
+      outline: none;
+    }
+    .search-input::placeholder { color: var(--slate-400); }
+
+    .mic-btn {
+      margin-left: 6px;
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--slate-500);
+      font-size: 14px;
+      transition: color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+    }
+    .mic-btn:hover { color: var(--wmart); background: var(--wmart-soft); }
+    .mic-btn:active { transform: scale(0.9); }
+
+    .mic-listening {
+      animation: micPulse 1.2s ease-out infinite;
+      color: var(--wmart) !important;
+      background-color: var(--wmart-soft) !important;
+    }
+
+    .location-btn {
+      position: relative;
+      z-index: 20;
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.95);
+      transition: color 0.2s ease, transform 0.15s ease;
+    }
+    .location-btn:hover { color: #FFFFFF; }
+    .location-btn:active { transform: scale(0.95); }
+
+    .mascot-wrap {
+      pointer-events: none;
+      position: absolute;
+      right: 6px;
+      bottom: 12px;
+      width: 134px;
+      height: 138px;
+      z-index: 10;
+    }
+
+    .mascot-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.22));
+    }
+
+    /* Main */
+    .main-content {
+      position: relative;
+      z-index: 20;
+      flex: 1;
+      padding-bottom: 112px;
+      margin-top: -48px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .padded-group {
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Quick Menu */
+    .quick-card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+      padding: 14px 8px;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px 4px;
+    }
+
+    .quick-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .quick-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      transition: transform 0.2s ease;
+    }
+
+    .quick-item:hover .quick-icon-box { animation: iconBounce 0.45s ease; }
+    .quick-item:active .quick-icon-box { transform: scale(0.92); }
+
+    .quick-label {
+      margin-top: 6px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--slate-700);
+      line-height: 1.2;
+    }
+
+    /* Carousel */
+    .carousel-container {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+      touch-action: pan-y;
+    }
+
+    .banner-track {
+      display: flex;
+      width: 100%;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .banner-slide {
+      position: relative;
+      width: 100%;
+      flex-shrink: 0;
+      height: 168px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #FFFFFF;
+      overflow: hidden;
+    }
+
+    .banner-slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.24) 50%, transparent 100%);
+      animation: shimmerSweep 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .slide-1 { background: linear-gradient(135deg, #0F52BA 0%, #1E90FF 52%, #00BFFF 100%); }
+    .slide-2 { background: linear-gradient(135deg, #0F766E 0%, #0D9488 45%, #2DD4BF 100%); }
+    .slide-3 { background: linear-gradient(135deg, #BE185D 0%, #E11D48 45%, #FB7185 100%); }
+
+    .slide-top {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .slide-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      letter-spacing: 0.04em;
+    }
+
+    .slide-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.22);
+      color: #FFFFFF;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .slide-body {
+      position: relative;
+      z-index: 10;
+      max-width: 66%;
+    }
+
+    .slide-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.08;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+    }
+
+    .discount-row {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .discount-tag {
+      background: #FFE600;
+      color: #7C2D12;
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 1.1;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .discount-num {
+      display: flex;
+      align-items: flex-start;
+      line-height: 1;
+    }
+    .discount-num .big { font-size: 36px; font-weight: 900; letter-spacing: -0.04em; }
+    .discount-num .pct { font-size: 17px; font-weight: 800; margin-top: 2px; }
+
+    .slide-cta {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+    .slide-cta:active { transform: scale(0.95); }
+
+    .slide-desc {
+      margin: 4px 0 0;
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0.95;
+    }
+
+    .slide-decor-icons {
+      pointer-events: none;
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      width: 150px;
+      height: 118px;
+      z-index: 10;
+    }
+
+    .decor-box {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .carousel-dots {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .dot {
+      height: 6px;
+      width: 6px;
+      border-radius: 9999px;
+      background: var(--slate-300);
+      transition: width 0.3s ease, background-color 0.3s ease;
+    }
+    .dot.active {
+      width: 20px;
+      background: var(--wmart);
+    }
+
+    /* Flash Sale Full-Width */
+    .flashsale-section {
+      position: relative;
+      width: 100%;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.04) 0px,
+          rgba(255, 255, 255, 0.04) 2px,
+          transparent 2px,
+          transparent 14px
+        ),
+        radial-gradient(circle at 8% 12%, rgba(52, 211, 153, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 92% 88%, rgba(251, 191, 36, 0.45) 0%, transparent 42%),
+        linear-gradient(125deg, #064E3B 0%, #059669 34%, #EA580C 78%, #F97316 100%);
+      padding: 18px 0 18px;
+      box-shadow: 0 14px 32px -6px rgba(6, 78, 59, 0.38);
+      overflow: hidden;
+      border-top: 2px solid rgba(167, 243, 208, 0.35);
+      border-bottom: 2px solid rgba(253, 230, 138, 0.35);
+    }
+
+    .flashsale-section::before {
+      content: "";
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.16) 0%, transparent 55%);
+    }
+
+    .fs-glow-1 {
+      pointer-events: none;
+      position: absolute;
+      top: -60px;
+      right: -50px;
+      width: 190px;
+      height: 190px;
+      border-radius: 9999px;
+      background: rgba(253, 224, 71, 0.30);
+      filter: blur(30px);
+    }
+
+    .fs-glow-2 {
+      pointer-events: none;
+      position: absolute;
+      bottom: -64px;
+      left: -40px;
+      width: 184px;
+      height: 184px;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.38);
+      filter: blur(28px);
+    }
+
+    .fs-header {
+      position: relative;
+      z-index: 10;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .fs-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .fs-bolt-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #FCD34D, #F97316);
+      color: var(--slate-900);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .fs-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fs-hot-pill {
+      background: var(--rose-600);
+      color: #FFFFFF;
+      font-size: 8.5px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .fs-timer-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #FFEDD5;
+    }
+
+    .fs-timer-boxes {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 900;
+      color: var(--slate-900);
+    }
+
+    .timer-box {
+      min-width: 24px;
+      text-align: center;
+      padding: 3px 6px;
+      border-radius: 8px;
+      font-size: 11px;
+      line-height: 1;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 237, 213, 0.96) 100%);
+      box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .timer-box.sec { color: var(--rose-600); }
+
+    .fs-see-all {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .fs-see-all:hover { background: rgba(255, 255, 255, 0.25); }
+    .fs-see-all:active { transform: scale(0.95); }
+
+    .fs-track {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 0 14px 6px 14px;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: 14px;
+    }
+
+    .flash-card {
+      position: relative;
+      width: 150px;
+      flex-shrink: 0;
+      background: #FFFFFF;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-product);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      scroll-snap-align: start;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+    }
+    .flash-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 30px -10px rgba(0, 0, 0, 0.28);
+      border-color: rgba(251, 191, 36, 0.7);
+    }
+    .flash-card:active { transform: scale(0.97); }
+
+    .flash-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 132px;
+      background: var(--slate-100);
+      overflow: hidden;
+    }
+
+    .flash-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease-out;
+    }
+    .flash-card:hover .flash-img { transform: scale(1.1); }
+
+    .flash-disc-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--rose-600);
+      color: #FFFFFF;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    }
+
+    .flash-bolt-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: var(--amber-300);
+      color: var(--slate-900);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    }
+
+    .flash-body {
+      padding: 10px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .flash-title {
+      margin: 0;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--slate-800);
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      transition: color 0.2s ease;
+    }
+    .flash-card:hover .flash-title { color: var(--wmart); }
+
+    .flash-price {
+      margin-top: 6px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--slate-900);
+      line-height: 1;
+    }
+
+    .flash-original {
+      margin-top: 4px;
+      font-size: 10px;
+      color: var(--slate-400);
+      text-decoration: line-through;
+    }
+
+    .stock-wrap { margin-top: 10px; }
+
+    .stock-track {
+      width: 100%;
+      height: 6px;
+      background: var(--rose-100);
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+    .stock-track.orange { background: #FFEDD5; }
+
+    .stock-fill {
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #F97316 0%, #FBBF24 50%, #F97316 100%);
+      background-size: 200% 100%;
+      animation: barShimmer 2.6s linear infinite;
+    }
+    .stock-fill.hot {
+      background: linear-gradient(90deg, #E11D48 0%, #F97316 50%, #E11D48 100%);
+      background-size: 200% 100%;
+      animation: barShimmer 1.7s linear infinite;
+    }
+
+    .stock-meta {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 9.5px;
+      font-weight: 700;
+    }
+
+    .fs-more-card {
+      width: 112px;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      gap: 8px;
+      scroll-snap-align: start;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .fs-more-card:hover { background: rgba(255, 255, 255, 0.25); }
+    .fs-more-card:active { transform: scale(0.95); }
+
+    .fs-more-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      color: var(--wmart-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Produk Terbaru */
+    .newest-section {
+      position: relative;
+      width: 100%;
+      background: transparent;
+      padding: 4px 0 8px;
+    }
+
+    .newest-header {
+      padding: 0 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .newest-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--slate-900);
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .newest-title-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: linear-gradient(135deg, #1E90FF 0%, #00BFFF 100%);
+      color: #FFFFFF;
+      font-size: 8.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      box-shadow: 0 3px 8px rgba(30, 144, 255, 0.28);
+    }
+
+    .newest-track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 2px 14px 10px 14px;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: 14px;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+    }
+
+    .new-prod-card {
+      position: relative;
+      width: 156px;
+      flex-shrink: 0;
+      background: #FFFFFF;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      scroll-snap-align: start;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+      animation: fadeInUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .new-prod-card:nth-child(2) { animation-delay: 0.06s; }
+    .new-prod-card:nth-child(3) { animation-delay: 0.12s; }
+    .new-prod-card:nth-child(4) { animation-delay: 0.18s; }
+    .new-prod-card:nth-child(5) { animation-delay: 0.24s; }
+
+    .new-prod-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 34px -12px rgba(29, 78, 216, 0.22);
+      border-color: rgba(30, 144, 255, 0.45);
+    }
+    .new-prod-card:active { transform: scale(0.97); }
+
+    .new-prod-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 136px;
+      background: var(--slate-100);
+      overflow: hidden;
+    }
+
+    .new-prod-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .new-prod-card:hover .new-prod-img { transform: scale(1.1); }
+
+    .new-prod-img-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: translateX(-140%) skewX(-20deg);
+      pointer-events: none;
+    }
+    .new-prod-card:hover .new-prod-img-wrap::after { animation: shimmerSweep 0.9s ease; }
+
+    .new-pill {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: linear-gradient(135deg, #0F52BA 0%, #1E90FF 100%);
+      color: #FFFFFF;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      letter-spacing: 0.04em;
+      box-shadow: 0 3px 8px rgba(15, 82, 186, 0.32);
+    }
+
+    .new-wish-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      color: var(--slate-500);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.14);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .new-wish-btn:hover { transform: scale(1.12); color: var(--rose-600); }
+    .new-wish-btn.liked { color: var(--rose-600); }
+
+    .new-prod-body {
+      padding: 10px 10px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .new-prod-cat {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--wmart-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 3px;
+    }
+
+    .new-prod-title {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-800);
+      line-height: 1.32;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .new-prod-bottom {
+      margin-top: 9px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .new-prod-price {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--slate-900);
+      line-height: 1;
+    }
+
+    .new-prod-meta {
+      margin-top: 4px;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--slate-500);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .new-add-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1E90FF 0%, #00BFFF 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      box-shadow: 0 5px 12px rgba(30, 144, 255, 0.34);
+      flex-shrink: 0;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .new-add-btn:hover { filter: brightness(1.08); transform: scale(1.08); }
+    .new-add-btn:active { transform: scale(0.92); }
+
+    /* Produk Sedang Diskon */
+    .discount-section {
+      position: relative;
+      width: 100%;
+      background: transparent;
+      padding: 4px 0 10px;
+    }
+
+    .discount-header {
+      padding: 0 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .discount-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--slate-900);
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .discount-title-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: linear-gradient(135deg, #E11D48 0%, #F97316 100%);
+      color: #FFFFFF;
+      font-size: 8.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      box-shadow: 0 3px 8px rgba(225, 29, 72, 0.28);
+    }
+
+    .discount-track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 2px 14px 12px 14px;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: 14px;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+    }
+
+    .disc-prod-card {
+      position: relative;
+      width: 158px;
+      flex-shrink: 0;
+      background: #FFFFFF;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid #FFE4E6;
+      box-shadow: 0 10px 24px -10px rgba(225, 29, 72, 0.14);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      scroll-snap-align: start;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+      animation: fadeInUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .disc-prod-card:nth-child(2) { animation-delay: 0.06s; }
+    .disc-prod-card:nth-child(3) { animation-delay: 0.12s; }
+    .disc-prod-card:nth-child(4) { animation-delay: 0.18s; }
+    .disc-prod-card:nth-child(5) { animation-delay: 0.24s; }
+
+    .disc-prod-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 34px -12px rgba(225, 29, 72, 0.24);
+      border-color: rgba(244, 63, 94, 0.5);
+    }
+    .disc-prod-card:active { transform: scale(0.97); }
+
+    .disc-prod-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 136px;
+      background: var(--slate-100);
+      overflow: hidden;
+    }
+
+    .disc-prod-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .disc-prod-card:hover .disc-prod-img { transform: scale(1.1); }
+
+    .disc-prod-img-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: translateX(-140%) skewX(-20deg);
+      pointer-events: none;
+    }
+    .disc-prod-card:hover .disc-prod-img-wrap::after { animation: shimmerSweep 0.9s ease; }
+
+    .disc-tag-pill {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: linear-gradient(135deg, #E11D48 0%, #F97316 100%);
+      color: #FFFFFF;
+      font-size: 9.5px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      box-shadow: 0 3px 8px rgba(225, 29, 72, 0.32);
+      animation: badgePulse 2.4s ease-in-out infinite;
+    }
+
+    .disc-prod-body {
+      padding: 10px 10px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .disc-prod-cat {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--rose-600);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 3px;
+    }
+
+    .disc-prod-title {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-800);
+      line-height: 1.32;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .disc-prod-prices {
+      margin-top: 7px;
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+    }
+
+    .disc-prod-price {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--rose-600);
+      line-height: 1;
+    }
+
+    .disc-prod-old {
+      font-size: 10px;
+      color: var(--slate-400);
+      text-decoration: line-through;
+    }
+
+    .disc-prod-bottom {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .disc-prod-meta {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--slate-500);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .disc-add-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #E11D48 0%, #F97316 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      box-shadow: 0 5px 12px rgba(225, 29, 72, 0.32);
+      flex-shrink: 0;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .disc-add-btn:hover { filter: brightness(1.08); transform: scale(1.08); }
+    .disc-add-btn:active { transform: scale(0.92); }
+
+    /* Produk Terlaris */
+    .bestseller-section {
+      position: relative;
+      width: 100%;
+      background: transparent;
+      padding: 4px 0 10px;
+    }
+
+    .bestseller-header {
+      padding: 0 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .bestseller-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--slate-900);
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .bestseller-title-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%);
+      color: #FFFFFF;
+      font-size: 8.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      box-shadow: 0 3px 8px rgba(217, 119, 6, 0.28);
+    }
+
+    .bestseller-track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 2px 14px 12px 14px;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: 14px;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+    }
+
+    .best-prod-card {
+      position: relative;
+      width: 158px;
+      flex-shrink: 0;
+      background: #FFFFFF;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid #FDE68A;
+      box-shadow: 0 10px 24px -10px rgba(217, 119, 6, 0.16);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      scroll-snap-align: start;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+      animation: fadeInUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .best-prod-card:nth-child(2) { animation-delay: 0.06s; }
+    .best-prod-card:nth-child(3) { animation-delay: 0.12s; }
+    .best-prod-card:nth-child(4) { animation-delay: 0.18s; }
+    .best-prod-card:nth-child(5) { animation-delay: 0.24s; }
+
+    .best-prod-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 34px -12px rgba(217, 119, 6, 0.26);
+      border-color: rgba(245, 158, 11, 0.6);
+    }
+    .best-prod-card:active { transform: scale(0.97); }
+
+    .best-prod-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 136px;
+      background: var(--slate-100);
+      overflow: hidden;
+    }
+
+    .best-prod-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .best-prod-card:hover .best-prod-img { transform: scale(1.1); }
+
+    .best-prod-img-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+      transform: translateX(-140%) skewX(-20deg);
+      pointer-events: none;
+    }
+    .best-prod-card:hover .best-prod-img-wrap::after { animation: shimmerSweep 0.9s ease; }
+
+    .best-rank-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: linear-gradient(135deg, #92400E 0%, #D97706 55%, #FBBF24 100%);
+      color: #FFFFFF;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      box-shadow: 0 3px 8px rgba(146, 64, 14, 0.34);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .best-prod-body {
+      padding: 10px 10px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .best-prod-cat {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #B45309;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 3px;
+    }
+
+    .best-prod-title {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-800);
+      line-height: 1.32;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .best-prod-bottom {
+      margin-top: 9px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .best-prod-price {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--slate-900);
+      line-height: 1;
+    }
+
+    .best-prod-meta {
+      margin-top: 4px;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--slate-500);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .best-add-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      box-shadow: 0 5px 12px rgba(217, 119, 6, 0.34);
+      flex-shrink: 0;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .best-add-btn:hover { filter: brightness(1.08); transform: scale(1.08); }
+    .best-add-btn:active { transform: scale(0.92); }
+
+    /* Swiper Slide Image: Center Slide + Loop + Smooth Coverflow Animation */
+    .promo-swiper-section {
+      position: relative;
+      width: 100%;
+      background: transparent;
+      padding: 2px 0 2px;
+      overflow: hidden;
+    }
+
+    .promo-swiper-track {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0px;
+      overflow-x: auto;
+      padding: 3px 12px 16px 12px;
+      -webkit-overflow-scrolling: touch;
+      perspective: 100px;
+      cursor: grab;
+      user-select: none;
+    }
+    .promo-swiper-track.is-dragging {
+      cursor: grabbing;
+    }
+
+    .promo-swiper-spacer {
+      flex: 0 0 var(--swiper-side-pad, 48px);
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .promo-swiper-item {
+      position: relative;
+      flex: 0 0 auto;
+      width: auto;
+      max-width: calc(100vw - 40px);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transform-origin: center center;
+      will-change: transform, opacity, filter;
+      box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    @media (min-width: 640px) {
+      .promo-swiper-item {
+        max-width: 350px;
+      }
+    }
+
+    .promo-swiper-item.is-active {
+      border-color: rgba(30, 144, 255, 0.55);
+      box-shadow: 0 24px 44px -12px rgba(15, 82, 186, 0.34);
+    }
+
+    .promo-swiper-img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .promo-swiper-sheen {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      width: 80%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+      animation: shimmerSweep 5s ease-in-out infinite;
+    }
+
+    .promo-swiper-dots {
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .promo-swiper-dot {
+      height: 6px;
+      width: 6px;
+      border-radius: 9999px;
+      background: var(--slate-300);
+      transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.38s ease, transform 0.3s ease;
+    }
+    .promo-swiper-dot.active {
+      width: 24px;
+      background: linear-gradient(90deg, #0F52BA 0%, #00BFFF 100%);
+      transform: scaleY(1.15);
+    }
+
+    /* Kategori Produk */
+    .category-catalog-section {
+      position: relative;
+      width: 100%;
+      background: transparent;
+      padding: 4px 0 12px;
+    }
+
+    .category-catalog-header {
+      padding: 0 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .category-catalog-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--slate-900);
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .category-catalog-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: linear-gradient(135deg, #0F52BA 0%, #00BFFF 100%);
+      color: #FFFFFF;
+      font-size: 8.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      box-shadow: 0 3px 8px rgba(15, 82, 186, 0.25);
+    }
+
+       /* Sticky Tab Menu Kategori */
+    .category-tabs-sticky {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      /* di atas konten & card, di bawah modal (50) dan toast (60) */
+      align-self: stretch;
+      background: rgba(248, 250, 252, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding-top: 8px;
+      padding-bottom: 2px;
+      margin-bottom: 8px;
+      transition: box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .category-tabs-sticky.is-stuck {
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom-color: #DBEAFE;
+      box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.14);
+    }
+
+    .category-tabs-track {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 14px 10px 14px;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+    }
+
+    .cat-tab-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 1px solid #DBEAFE;
+      color: var(--slate-700);
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.12);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .cat-tab-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(30, 144, 255, 0.5);
+      color: var(--wmart-dark);
+    }
+    .cat-tab-btn:active { transform: scale(0.95); }
+    .cat-tab-btn.active {
+      background: linear-gradient(135deg, #0F52BA 0%, #1E90FF 65%, #00BFFF 100%);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 8px 18px -6px rgba(30, 144, 255, 0.48);
+    }
+
+    .category-grid-wrap {
+      padding: 0 14px;
+    }
+
+    .category-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .cat-grid-card {
+      position: relative;
+      background: #FFFFFF;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+      animation: gridCardEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .cat-grid-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 32px -12px rgba(29, 78, 216, 0.22);
+      border-color: rgba(30, 144, 255, 0.45);
+    }
+    .cat-grid-card:active { transform: scale(0.97); }
+
+    .cat-grid-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 128px;
+      background: var(--slate-100);
+      overflow: hidden;
+    }
+
+    .cat-grid-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cat-grid-card:hover .cat-grid-img { transform: scale(1.1); }
+
+    .cat-grid-img-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+      transform: translateX(-140%) skewX(-20deg);
+      pointer-events: none;
+    }
+    .cat-grid-card:hover .cat-grid-img-wrap::after { animation: shimmerSweep 0.9s ease; }
+
+    .cat-grid-disc {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--rose-600);
+      color: #FFFFFF;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      box-shadow: 0 3px 8px rgba(225, 29, 72, 0.28);
+    }
+
+    .cat-grid-wish {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      color: var(--slate-500);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.14);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .cat-grid-wish:hover { transform: scale(1.12); color: var(--rose-600); }
+    .cat-grid-wish.liked { color: var(--rose-600); }
+
+    .cat-grid-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .cat-grid-tag {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--wmart-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 3px;
+    }
+
+    .cat-grid-title {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-800);
+      line-height: 1.32;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .cat-grid-bottom {
+      margin-top: 9px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .cat-grid-price {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--slate-900);
+      line-height: 1;
+    }
+
+    .cat-grid-meta {
+      margin-top: 4px;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--slate-500);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .cat-grid-add {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0F52BA 0%, #00BFFF 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      box-shadow: 0 5px 12px rgba(30, 144, 255, 0.32);
+      flex-shrink: 0;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .cat-grid-add:hover { filter: brightness(1.08); transform: scale(1.08); }
+    .cat-grid-add:active { transform: scale(0.92); }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid #DBEAFE;
+      box-shadow: var(--shadow-nav);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    @media (min-width: 640px) {
+      .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+      }
+    }
+
+    .nav-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      height: 62px;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--slate-500);
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .nav-btn:hover { color: var(--wmart); }
+    .nav-btn.active { color: var(--wmart); font-weight: 700; }
+    .nav-btn i { font-size: 19px; }
+    .nav-btn span { font-size: 10.5px; white-space: nowrap; }
+
+    .nav-indicator {
+      pointer-events: none;
+      position: absolute;
+      bottom: 4px;
+      height: 3px;
+      width: 40px;
+      border-radius: 9999px;
+      background: var(--wmart);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.52);
+      backdrop-filter: blur(4px);
+      padding: 12px;
+    }
+    .modal-backdrop.hidden { display: none; }
+
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; }
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: #FFFFFF;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      animation: fadeInUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .modal-pad { padding: 20px; }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      background: var(--slate-100);
+      color: var(--slate-500);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover { background: var(--slate-200); }
+
+    .address-option {
+      width: 100%;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid var(--slate-200);
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .address-option.selected {
+      border: 2px solid var(--wmart);
+      background: var(--wmart-soft);
+    }
+
+    .prod-modal-img-wrap {
+      position: relative;
+      height: 224px;
+      background: var(--slate-100);
+    }
+    .prod-modal-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .prod-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      background: rgba(0, 0, 0, 0.45);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .prod-modal-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--amber-300);
+      color: var(--slate-900);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 9999px;
+    }
+
+    .prod-modal-actions {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      padding: 10px 16px;
+      border-radius: 9999px;
+      background: var(--wmart);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 6px 14px rgba(30, 144, 255, 0.32);
+    }
+    .btn-primary:hover { background: var(--wmart-dark); }
+
+    .btn-outline {
+      padding: 10px 20px;
+      border-radius: 9999px;
+      border: 2px solid var(--wmart);
+      color: var(--wmart);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .btn-outline:hover { background: var(--wmart-soft); }
+
+    /* Member Card & Rewards Gold Layout */
+    .member-wallet-card {
+      position: relative;
+      background: #FFFFFF;
+      border-radius: 18px;
+      box-shadow: var(--shadow-soft);
+      padding: 12px;
+      border: 1px solid #DBEAFE;
+      overflow: hidden;
+    }
+
+    .member-wallet-row {
+      display: grid;
+      grid-template-columns: 108px minmax(0, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .reward-slot-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 92px;
+    }
+
+    .reward-gold-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 92px;
+      background: linear-gradient(160deg, #FFFBEB 0%, #FEF3C7 100%);
+      border: 1px solid #FDE68A;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.35s ease, border-color 0.35s ease;
+    }
+
+    .reward-gold-box.tier-bronze {
+      background: linear-gradient(155deg, #451A03 0%, #92400E 55%, #D97706 100%);
+      border-color: #F59E0B;
+      color: #FEF3C7;
+    }
+    .reward-gold-box.tier-bronze .reward-gold-title,
+    .reward-gold-box.tier-bronze .reward-gold-tier { color: #FFFBEB; }
+    .reward-gold-box.tier-bronze .reward-gold-badge {
+      background: linear-gradient(135deg, #FDBA74 0%, #9A3412 100%);
+      color: #FFFBEB;
+    }
+    .reward-gold-box.tier-bronze .reward-gold-coupons {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FEF3C7;
+    }
+
+    .reward-gold-box.tier-silver {
+      background: linear-gradient(155deg, #334155 0%, #64748B 52%, #CBD5E1 100%);
+      border-color: #E2E8F0;
+      color: #F8FAFC;
+    }
+    .reward-gold-box.tier-silver .reward-gold-title,
+    .reward-gold-box.tier-silver .reward-gold-tier { color: #FFFFFF; }
+    .reward-gold-box.tier-silver .reward-gold-badge {
+      background: linear-gradient(135deg, #F8FAFC 0%, #64748B 100%);
+      color: #0F172A;
+    }
+    .reward-gold-box.tier-silver .reward-gold-coupons {
+      background: rgba(15, 23, 42, 0.35);
+      color: #F8FAFC;
+    }
+
+    .reward-gold-box.tier-gold {
+      background: linear-gradient(155deg, #78350F 0%, #D97706 50%, #FDE047 100%);
+      border-color: #FDE047;
+      color: #FFFBEB;
+    }
+    .reward-gold-box.tier-gold .reward-gold-title,
+    .reward-gold-box.tier-gold .reward-gold-tier { color: #FFFFFF; }
+    .reward-gold-box.tier-gold .reward-gold-badge {
+      background: linear-gradient(135deg, #FEF08A 0%, #D97706 100%);
+      color: #451A03;
+    }
+    .reward-gold-box.tier-gold .reward-gold-coupons {
+      background: rgba(69, 26, 3, 0.38);
+      color: #FEF9C3;
+    }
+
+    .reward-gold-box.tier-platinum {
+      background: linear-gradient(155deg, #0F172A 0%, #1E3A8A 50%, #38BDF8 100%);
+      border-color: #BAE6FD;
+      color: #F0F9FF;
+    }
+    .reward-gold-box.tier-platinum .reward-gold-title,
+    .reward-gold-box.tier-platinum .reward-gold-tier { color: #FFFFFF; }
+    .reward-gold-box.tier-platinum .reward-gold-badge {
+      background: linear-gradient(135deg, #E0F2FE 0%, #0284C7 100%);
+      color: #0F172A;
+    }
+    .reward-gold-box.tier-platinum .reward-gold-coupons {
+      background: rgba(255, 255, 255, 0.2);
+      color: #E0F2FE;
+    }
+
+    @keyframes giftFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-4px) scale(1.06); }
+    }
+    @keyframes sparkleSpin {
+      0%, 100% { opacity: 0.45; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    @keyframes promoTextSwap {
+      0% { opacity: 0; transform: translateY(8px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .promo-showcase-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 92px;
+      border-radius: 14px;
+      padding: 8px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 10px 20px -10px rgba(15, 23, 42, 0.35);
+      transition: background 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .promo-showcase-card.fade-out {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+
+    .promo-svg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .promo-svg-layer.hidden-layer {
+      opacity: 0;
+      transform: scale(0.85);
+      pointer-events: none;
+    }
+
+    @keyframes catWave {
+      0%, 100% { transform: rotate(-4deg) translateY(0px); }
+      50% { transform: rotate(5deg) translateY(-3px); }
+    }
+    @keyframes wandSparkle {
+      0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.7; }
+      50% { transform: scale(1.25) rotate(25deg); opacity: 1; }
+    }
+    @keyframes capeFlow {
+      0%, 100% { transform: scaleX(1); }
+      50% { transform: scaleX(1.06); }
+    }
+
+    .promo-svg-gift { animation: giftFloat 1.8s ease-in-out infinite; }
+    .promo-svg-spark { animation: sparkleSpin 1.2s ease-in-out infinite; }
+    .witch-cat-body { transform-origin: 50px 52px; animation: catWave 2.1s ease-in-out infinite; }
+    .witch-wand-star { transform-origin: 84px 20px; animation: wandSparkle 1.3s ease-in-out infinite; }
+    .witch-cape { transform-origin: 50px 44px; animation: capeFlow 2s ease-in-out infinite; }
+
+    .promo-text-layer {
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      transform: translateY(8px) scale(0.96);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+      padding: 0 2px;
+    }
+    .promo-text-layer.active-layer {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      animation: promoTextSwap 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .promo-text-badge {
+      display: inline-block;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.24);
+      padding: 1px 6px;
+      border-radius: 9999px;
+      margin-bottom: 3px;
+    }
+
+    .promo-text-title {
+      font-size: 10.5px;
+      font-weight: 900;
+      line-height: 1.18;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+    }
+
+    .promo-text-sub {
+      font-size: 8.5px;
+      font-weight: 600;
+      opacity: 0.94;
+      margin-top: 2px;
+      line-height: 1.15;
+    }
+    .reward-gold-box:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px -8px rgba(217, 119, 6, 0.35);
+    }
+    .reward-gold-box:active { transform: scale(0.97); }
+
+    .reward-gold-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .reward-gold-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #FDE047 0%, #F59E0B 100%);
+      color: #78350F;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      box-shadow: 0 3px 8px rgba(245, 158, 11, 0.35);
+    }
+
+    .reward-gold-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #92400E;
+    }
+
+    .reward-gold-tier {
+      font-size: 17px;
+      font-weight: 900;
+      color: #78350F;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-top: 6px;
+    }
+
+    .reward-gold-coupons {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #B45309;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 3px 7px;
+      border-radius: 9999px;
+      margin-top: 6px;
+      width: fit-content;
+    }
+
+    @keyframes memberSheen {
+      0% { transform: translateX(-140%) skewX(-22deg); }
+      55%, 100% { transform: translateX(260%) skewX(-22deg); }
+    }
+
+    @keyframes memberOrbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-6px, 5px) scale(1.08); }
+    }
+
+    .member-card-animated {
+      position: relative;
+      border-radius: 14px;
+      padding: 11px 13px;
+      color: #FFFFFF;
+      background:
+        repeating-radial-gradient(
+          circle at 105% -10%,
+          rgba(253, 224, 71, 0.14) 0px,
+          rgba(253, 224, 71, 0.14) 1px,
+          transparent 1px,
+          transparent 10px
+        ),
+        repeating-linear-gradient(
+          135deg,
+          rgba(253, 224, 71, 0.06) 0px,
+          rgba(253, 224, 71, 0.06) 1px,
+          transparent 1px,
+          transparent 8px
+        ),
+        radial-gradient(circle at 15% 100%, rgba(217, 119, 6, 0.35) 0%, transparent 50%),
+        linear-gradient(130deg, #090D16 0%, #171F2E 45%, #3B2314 78%, #78350F 100%);
+      border: 1px solid rgba(253, 224, 71, 0.42);
+      box-shadow:
+        0 14px 28px -10px rgba(9, 13, 22, 0.6),
+        inset 0 1px 0 rgba(254, 243, 199, 0.32);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 92px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .member-card-animated:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px -10px rgba(194, 65, 12, 0.45);
+    }
+
+    .member-card-animated::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 42%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      animation: memberSheen 4.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .member-card-orb {
+      position: absolute;
+      right: -22px;
+      top: -24px;
+      width: 92px;
+      height: 92px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(253, 224, 71, 0.34) 0%, rgba(249, 115, 22, 0) 70%);
+      animation: memberOrbFloat 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .member-card-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .member-chip-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .member-chip {
+      width: 24px;
+      height: 17px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #FDE68A 0%, #D97706 100%);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: inset 0 0 0 1px rgba(120, 53, 15, 0.3);
+    }
+
+    .member-card-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FEF3C7;
+    }
+
+    .member-status-pill {
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .member-card-bottom {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .member-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+
+    .member-id {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.78);
+      letter-spacing: 0.06em;
+      margin-top: 2px;
+    }
+
+    .member-register-btn {
+      position: relative;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #FDE047 0%, #F97316 100%);
+      color: #0F172A;
+      font-size: 11px;
+      font-weight: 900;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+      white-space: nowrap;
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+    .member-register-btn:hover { filter: brightness(1.06); }
+    .member-register-btn:active { transform: scale(0.94); }
+
+    .member-demo-toggle {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--slate-500);
+      padding: 0 2px;
+    }
+
+    .member-demo-toggle button {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--wmart-dark);
+      text-decoration: underline;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--slate-200);
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--slate-900);
+      outline: none;
+      margin-bottom: 10px;
+    }
+    .form-input:focus {
+      border-color: var(--wmart);
+      box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.18);
+    }
+
+    /* Toast */
+    .toast {
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, 16px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      z-index: 60;
+      width: 88%;
+      max-width: 340px;
+      background: rgba(15, 23, 42, 0.95);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 9999px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <!-- 1. HEADER -->
+    <header class="wmart-header">
+      <div class="header-orb-1"></div>
+      <div class="header-orb-2"></div>
+      <div class="header-orb-3"></div>
+
+      <div class="top-bar">
+        <a href="#home" class="brand-link" onclick="showToast('Memuat ulang beranda Wmart'); return false;">
+          <span class="brand-badge">W</span>
+          <span class="brand-name">Wmart</span>
+        </a>
+
+        <div class="header-actions">
+          <button type="button" class="icon-btn" onclick="showToast('Anda memiliki 3 pesan belum dibaca')">
+            <i class="fa-regular fa-envelope" style="font-size:20px;"></i>
+            <span class="badge-count">3</span>
+          </button>
+          <button type="button" class="icon-btn" onclick="showToast('3 notifikasi promo terbaru menanti')">
+            <i class="fa-regular fa-bell" style="font-size:20px;"></i>
+            <span class="badge-count">3</span>
+          </button>
+          <button type="button" class="icon-btn" onclick="showToast(cartCount + ' barang ada di keranjang belanja Anda')">
+            <i class="fa-solid fa-cart-shopping" style="font-size:19px;"></i>
+            <span id="cartBadge" class="badge-count">16</span>
+          </button>
+          <button type="button" class="icon-btn menu-btn" onclick="showToast('Membuka menu utama &amp; pengaturan')">
+            <i class="fa-solid fa-bars" style="font-size:17px;"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="search-pill">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input
+          id="searchInput"
+          type="text"
+          class="search-input"
+          placeholder="Cari di Wmart"
+          onkeydown="if(event.key==='Enter'){ handleSearch(); }"
+        />
+        <button id="micBtn" type="button" class="mic-btn" title="Pencarian Suara" onclick="toggleMicListening()">
+          <i class="fa-solid fa-microphone"></i>
+        </button>
+      </div>
+
+      <button type="button" class="location-btn" onclick="openAddressModal()">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>Dikirim ke <strong id="selectedAddressLabel">Rumah</strong></span>
+        <i class="fa-solid fa-house" style="font-size:11px;opacity:0.9;"></i>
+        <i class="fa-solid fa-chevron-down" style="font-size:10px;opacity:0.9;"></i>
+      </button>
+
+      <!-- Maskot Kucing Chibi + Topi Penyihir -->
+      <div class="mascot-wrap animate-float-slow">
+        <svg viewBox="0 0 160 168" fill="none" xmlns="http://www.w3.org/2000/svg" class="mascot-svg">
+          <path d="M20 52 L23 44 L26 52 L34 55 L26 58 L23 66 L20 58 L12 55 Z" fill="#FEF08A"/>
+          <circle cx="136" cy="40" r="4" fill="#FDE68A" opacity="0.9"/>
+          <circle cx="144" cy="56" r="2.5" fill="white" opacity="0.85"/>
+          <path d="M116 138 C142 138, 148 112, 134 102 C126 96, 120 106, 126 114" stroke="#FB923C" stroke-width="11" stroke-linecap="round"/>
+          <path d="M40 74 L32 38 C31 33, 38 31, 42 34 L66 54 Z" fill="#FFF7ED" stroke="#9A3412" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M43 67 L38 44 L58 57 Z" fill="#FDA4AF"/>
+          <path d="M118 74 L126 38 C127 33, 120 31, 116 34 L92 54 Z" fill="#FFF7ED" stroke="#9A3412" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M115 67 L120 44 L100 57 Z" fill="#FDA4AF"/>
+          <ellipse cx="79" cy="84" rx="46" ry="38" fill="#FFF7ED" stroke="#9A3412" stroke-width="3"/>
+          <path d="M72 47 C75 56, 83 56, 86 47" fill="#F97316"/>
+          <path d="M62 50 C65 57, 69 57, 71 49" fill="#FB923C"/>
+          <path d="M87 49 C89 57, 93 57, 96 50" fill="#FB923C"/>
+          <g>
+            <ellipse cx="60" cy="84" rx="10" ry="11.5" fill="#431407"/>
+            <circle cx="56.5" cy="80" r="4" fill="white"/>
+            <circle cx="63" cy="88" r="2" fill="white" opacity="0.9"/>
+          </g>
+          <g class="cat-eye-open">
+            <ellipse cx="98" cy="84" rx="10" ry="11.5" fill="#431407"/>
+            <circle cx="94.5" cy="80" r="4" fill="white"/>
+            <circle cx="101" cy="88" r="2" fill="white" opacity="0.9"/>
+          </g>
+          <g class="cat-eye-wink">
+            <path d="M89 86 C94 77, 105 77, 109 86" stroke="#431407" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M106 83 L112 79" stroke="#431407" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+          <ellipse cx="47" cy="95" rx="7.5" ry="4.5" fill="#FDA4AF" opacity="0.85"/>
+          <ellipse cx="111" cy="95" rx="7.5" ry="4.5" fill="#FDA4AF" opacity="0.85"/>
+          <path d="M76 90 Q79 88 82 90 Q79 94 76 90 Z" fill="#FB7185"/>
+          <path d="M70 95 C73 100, 78 100, 79 95 C80 100, 85 100, 88 95" stroke="#431407" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <path d="M35 90 L46 91" stroke="#9A3412" stroke-width="2" stroke-linecap="round"/>
+          <path d="M36 97 L46 95" stroke="#9A3412" stroke-width="2" stroke-linecap="round"/>
+          <path d="M123 90 L112 91" stroke="#9A3412" stroke-width="2" stroke-linecap="round"/>
+          <path d="M122 97 L112 95" stroke="#9A3412" stroke-width="2" stroke-linecap="round"/>
+          <path d="M46 118 C46 144, 112 144, 112 118 Z" fill="#FFF7ED" stroke="#9A3412" stroke-width="3"/>
+          <path d="M52 116 C66 125, 92 125, 106 116 L108 126 C92 135, 66 135, 50 126 Z" fill="#0D9488" stroke="#115E59" stroke-width="2"/>
+          <circle cx="79" cy="129" r="6" fill="#FBBF24" stroke="#92400E" stroke-width="2"/>
+          <circle cx="79" cy="130" r="1.5" fill="#92400E"/>
+          <rect x="34" y="130" width="90" height="30" rx="10" fill="#F97316" stroke="#9A3412" stroke-width="2.5"/>
+          <path d="M64 130 C64 119, 94 119, 94 130" stroke="#FFF7ED" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          <text x="79" y="150" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13" letter-spacing="0.5">WMART</text>
+          <g transform="rotate(-7 79 44)">
+            <path d="M42 52 L74 6 C77 2, 83 3, 86 8 L96 22 C104 28, 112 22, 114 14 C118 24, 112 38, 104 42 L116 52 Z" fill="#4C1D95" stroke="#2E1065" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M55 46 L76 14 L82 46 Z" fill="#6D28D9" opacity="0.55"/>
+            <path d="M47 45 Q79 52 111 45 L113 51 Q79 58 45 51 Z" fill="#F59E0B" stroke="#92400E" stroke-width="1.5"/>
+            <rect x="73" y="45" width="12" height="10" rx="2" fill="#FEF08A" stroke="#92400E" stroke-width="1.8"/>
+            <rect x="76.5" y="48" width="5" height="4" rx="1" fill="#4C1D95"/>
+            <ellipse cx="79" cy="54" rx="48" ry="11" fill="#3B0764" stroke="#2E1065" stroke-width="2.5"/>
+            <ellipse cx="79" cy="53" rx="42" ry="7" fill="#5B21B6" opacity="0.6"/>
+            <path d="M64 31 L65.5 27 L67 31 L71 32.5 L67 34 L65.5 38 L64 34 L60 32.5 Z" fill="#FDE047"/>
+          </g>
+        </svg>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="main-content">
+      <div class="padded-group">
+        <!-- 2. REWARDS GOLD + ANIMATED MEMBER CARD -->
+        <section class="member-wallet-card animate-fade-in-up">
+          <div class="member-wallet-row">
+            <div class="reward-slot-wrap">
+              <button id="promoShowcaseCard" type="button" class="promo-showcase-card" onclick="openMemberModal()">
+                <div id="promoSvgLayer" class="promo-svg-layer">
+                  <div id="witchCatMascotSlot" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;"></div>
+                </div>
+                <div id="promoTextLayer" class="promo-text-layer">
+                  <div id="promoBadge" class="promo-text-badge">MEMBER</div>
+                  <div id="promoTitle" class="promo-text-title">Raih Keuntungan Jadi Member</div>
+                  <div id="promoSub" class="promo-text-sub">Diskon &amp; voucher eksklusif</div>
+                </div>
+              </button>
+
+              <button id="rewardTierCard" type="button" class="reward-gold-box tier-gold" style="display:none;" onclick="showToast('Rewards ' + currentTier.label + ' aktif • ' + currentTier.coupons + ' Kupon siap dipakai')">
+                <div>
+                  <div class="reward-gold-top">
+                    <span class="reward-gold-badge"><i id="rewardTierIcon" class="fa-solid fa-crown"></i></span>
+                    <span class="reward-gold-title">Rewards</span>
+                  </div>
+                  <div id="rewardTierLabel" class="reward-gold-tier">Gold</div>
+                </div>
+                <div class="reward-gold-coupons">
+                  <i class="fa-solid fa-ticket"></i>
+                  <span id="rewardTierCoupons">48 Kupon</span>
+                </div>
+              </button>
+            </div>
+
+            <div id="memberCardBox" class="member-card-animated" onclick="handleMemberCardClick()">
+              <div class="member-card-orb"></div>
+              <div class="member-card-top">
+                <div class="member-chip-row">
+                  <span class="member-chip"></span>
+                  <span class="member-card-label">Member Card</span>
+                </div>
+                <span id="memberStatusPill" class="member-status-pill">Belum Daftar</span>
+              </div>
+
+              <div class="member-card-bottom">
+                <div>
+                  <div id="memberNameText" class="member-name">Tamu Wmart</div>
+                  <div id="memberIdText" class="member-id">Aktifkan keanggotaan Gold</div>
+                </div>
+                <button id="memberRegisterBtn" type="button" class="member-register-btn" onclick="event.stopPropagation(); openMemberModal();">
+                  <i class="fa-solid fa-user-plus"></i> Daftar
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="member-demo-toggle">
+            <span>Status: <strong id="memberStateLabel" style="color:#0F172A;">Belum Terdaftar</strong></span>
+            <div style="display:flex;gap:10px;">
+              <button type="button" onclick="cycleRewardTierDemo()">Ganti Tier</button>
+              <button type="button" onclick="toggleMemberDemoState()">Ubah status (Demo)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. QUICK MENU 1 -->
+        <section class="quick-card animate-fade-in-up delay-1">
+          <div class="quick-grid">
+            <button type="button" class="quick-item" onclick="selectCategoryFromQuick('Makanan')">
+              <div class="quick-icon-box" style="background:#FFF1E6;color:#F97316;"><i class="fa-solid fa-utensils"></i></div>
+              <span class="quick-label">Makanan</span>
+            </button>
+            <button type="button" class="quick-item" onclick="selectCategoryFromQuick('Minuman')">
+              <div class="quick-icon-box" style="background:#E5F2FF;color:#0284C7;"><i class="fa-solid fa-mug-hot"></i></div>
+              <span class="quick-label">Minuman</span>
+            </button>
+            <button type="button" class="quick-item" onclick="selectCategoryFromQuick('Dapur & Bahan')">
+              <div class="quick-icon-box" style="background:#FEF6DB;color:#D97706;"><i class="fa-solid fa-kitchen-set"></i></div>
+              <span class="quick-label">Dapur &amp;<br/>Bahan</span>
+            </button>
+            <button type="button" class="quick-item" onclick="selectCategoryFromQuick('Ibu & Anak')">
+              <div class="quick-icon-box" style="background:#FFE9EE;color:#E11D48;"><i class="fa-solid fa-baby-carriage"></i></div>
+              <span class="quick-label">Ibu &amp;<br/>Anak</span>
+            </button>
+            <button type="button" class="quick-item" onclick="selectCategoryFromQuick('Kesehatan & Kebersihan')">
+              <div class="quick-icon-box" style="background:#E6FAF7;color:#0D9488;"><i class="fa-solid fa-pump-soap"></i></div>
+              <span class="quick-label">Kesehatan &amp;<br/>Kebersihan</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 4. CAROUSEL -->
+        <section class="animate-fade-in-up delay-2">
+          <div id="carouselContainer" class="carousel-container">
+            <div id="bannerTrack" class="banner-track">
+              <div class="banner-slide slide-1">
+                <div class="slide-top">
+                  <span class="slide-tag" style="background:#FFFFFF;color:#0F52BA;">SERBU WMART MALL</span>
+                  <span class="slide-pill"><i class="fa-solid fa-truck-fast"></i> GRATIS ONGKIR</span>
+                </div>
+                <div class="slide-body">
+                  <h2 class="slide-title">Promo Bombastis<br/>Brand Hits</h2>
+                  <div class="discount-row">
+                    <span class="discount-tag">Flash Sale<br/>hingga</span>
+                    <div class="discount-num"><span class="big">90</span><span class="pct">%</span></div>
+                  </div>
+                  <button type="button" class="slide-cta" style="color:#0F52BA;" onclick="showToast('Membuka Promo Bombastis Diskon 90%!')">
+                    BELI SEKARANG <i class="fa-solid fa-chevron-right" style="font-size:8px;"></i>
+                  </button>
+                </div>
+                <div class="slide-decor-icons">
+                  <div class="decor-box animate-float-reverse" style="top:0;right:40px;width:48px;height:48px;background:rgba(255,255,255,0.95);color:#334155;font-size:22px;"><i class="fa-solid fa-headphones"></i></div>
+                  <div class="decor-box animate-float-slow" style="bottom:12px;left:0;width:80px;height:64px;background:rgba(15,23,42,0.9);color:#FFFFFF;font-size:34px;transform:rotate(-12deg);"><i class="fa-solid fa-shoe-prints"></i></div>
+                  <div class="decor-box animate-float-slow" style="bottom:0;right:0;width:48px;height:56px;background:#0F172A;border:2px solid rgba(255,255,255,0.6);color:#FBBF24;font-size:22px;transform:rotate(6deg);animation-delay:0.6s;"><i class="fa-regular fa-clock"></i></div>
+                </div>
+              </div>
+
+              <div class="banner-slide slide-2">
+                <div class="slide-top">
+                  <span class="slide-tag" style="background:#FCD34D;color:#042F2E;">PAYDAY SPECIAL</span>
+                  <span class="slide-pill"><i class="fa-solid fa-bolt"></i> S.D 31 DES</span>
+                </div>
+                <div class="slide-body">
+                  <h2 class="slide-title">Payday Mega Sale</h2>
+                  <p class="slide-desc">Cashback s.d <strong style="color:#FDE047;font-size:16px;font-weight:900;">500rb</strong> untuk semua elektronik &amp; gadget</p>
+                  <button type="button" class="slide-cta" style="color:#115E59;" onclick="showToast('Klaim voucher Payday Cashback s.d 500rb!')">
+                    KLAIM VOUCHER <i class="fa-solid fa-chevron-right" style="font-size:8px;"></i>
+                  </button>
+                </div>
+                <div class="decor-box animate-float-slow" style="right:16px;bottom:16px;width:96px;height:96px;border-radius:24px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);color:#FDE047;font-size:46px;"><i class="fa-solid fa-gift"></i></div>
+              </div>
+
+              <div class="banner-slide slide-3">
+                <div class="slide-top">
+                  <span class="slide-tag" style="background:#FFFFFF;color:#E11D48;">PENGGUNA BARU</span>
+                  <span class="slide-pill"><i class="fa-solid fa-fire"></i> TERBATAS</span>
+                </div>
+                <div class="slide-body">
+                  <h2 class="slide-title">Traktiran Pengguna Baru</h2>
+                  <p class="slide-desc">Pilihan produk favorit serba <strong style="font-size:17px;font-weight:900;">Rp1.000</strong></p>
+                  <button type="button" class="slide-cta" style="color:#E11D48;" onclick="showToast('Membuka katalog Serba Rp1.000!')">
+                    SERBU SEKARANG <i class="fa-solid fa-chevron-right" style="font-size:8px;"></i>
+                  </button>
+                </div>
+                <div class="decor-box animate-float-reverse" style="right:16px;bottom:16px;width:96px;height:96px;border-radius:24px;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);color:#FFFFFF;font-size:46px;"><i class="fa-solid fa-bag-shopping"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="carouselDots" class="carousel-dots">
+            <button type="button" class="dot active" aria-label="Slide 1" onclick="goToSlide(0)"></button>
+            <button type="button" class="dot" aria-label="Slide 2" onclick="goToSlide(1)"></button>
+            <button type="button" class="dot" aria-label="Slide 3" onclick="goToSlide(2)"></button>
+          </div>
+        </section>
+
+        <!-- 5. QUICK MENU 2 -->
+        <section class="quick-card animate-fade-in-up delay-3">
+          <div class="quick-grid">
+            <button type="button" class="quick-item" onclick="selectCategoryFromQuick('Kebutuhan Rumah')">
+              <div class="quick-icon-box" style="background:#EEF2FF;color:#4F46E5;"><i class="fa-solid fa-house-chimney"></i></div>
+              <span class="quick-label">Kebutuhan<br/>Rumah</span>
+            </button>
+            <button type="button" class="quick-item" onclick="selectCategoryFromQuick('Perawatan Diri')">
+              <div class="quick-icon-box" style="background:#FDF2F8;color:#DB2777;"><i class="fa-solid fa-spa"></i></div>
+              <span class="quick-label">Perawatan<br/>Diri</span>
+            </button>
+            <button type="button" class="quick-item" onclick="selectCategoryFromQuick('Makanan Hewan')">
+              <div class="quick-icon-box" style="background:#FEF3C7;color:#B45309;"><i class="fa-solid fa-paw"></i></div>
+              <span class="quick-label">Makanan<br/>Hewan</span>
+            </button>
+            <button type="button" class="quick-item" onclick="selectCategoryFromQuick('Obat-obatan')">
+              <div class="quick-icon-box" style="background:#ECFDF5;color:#059669;"><i class="fa-solid fa-capsules"></i></div>
+              <span class="quick-label">Obat-<br/>obatan</span>
+            </button>
+            <button type="button" class="quick-item" onclick="selectCategoryFromQuick('Lainnya')">
+              <div class="quick-icon-box" style="background:#F1F5F9;color:#475569;"><i class="fa-solid fa-grip"></i></div>
+              <span class="quick-label">Lainnya</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- 6. FLASH SALE FULL-WIDTH -->
+      <section class="flashsale-section animate-fade-in-up delay-4">
+        <div class="fs-glow-1"></div>
+        <div class="fs-glow-2"></div>
+
+        <div class="fs-header">
+          <div>
+            <div class="fs-title-row">
+              <span class="fs-bolt-icon"><i class="fa-solid fa-bolt animate-bolt"></i></span>
+              <h3 class="fs-title">Flash Sale <span class="fs-hot-pill">Hot Deal</span></h3>
+            </div>
+            <div class="fs-timer-row">
+              <span>Berakhir dalam</span>
+              <div class="fs-timer-boxes">
+                <span id="fsHour" class="timer-box">02</span>
+                <span class="animate-colon" style="color:#FDE047;">:</span>
+                <span id="fsMin" class="timer-box">14</span>
+                <span class="animate-colon" style="color:#FDE047;">:</span>
+                <span id="fsSec" class="timer-box sec">35</span>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="fs-see-all" onclick="showToast('Menampilkan semua promo Flash Sale Wmart')">
+            Lihat Semua <i class="fa-solid fa-chevron-right" style="font-size:9px;"></i>
+          </button>
+        </div>
+
+        <div id="flashSaleTrack" class="fs-track no-scrollbar">
+          <div class="flash-card" onclick="openProductModal('Paket Snack &amp; Keripik Renyah 250g', 'Rp19.000', 'Rp35.000', '46%', 'https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=400&q=80', 'Wmart Makanan', 'Banda Aceh', '4.9', '3rb+')">
+            <div class="flash-img-wrap">
+              <img class="flash-img" src="https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=400&q=80" alt="Paket Snack &amp; Keripik" />
+              <span class="flash-disc-badge">-46%</span>
+              <span class="flash-bolt-badge"><i class="fa-solid fa-bolt"></i></span>
+            </div>
+            <div class="flash-body">
+              <div>
+                <h4 class="flash-title">Paket Snack &amp; Keripik Renyah 250g</h4>
+                <div class="flash-price">Rp19.000</div>
+                <div class="flash-original">Rp35.000</div>
+              </div>
+              <div class="stock-wrap">
+                <div class="stock-track"><div class="stock-fill hot" style="width:88%;"></div></div>
+                <div class="stock-meta">
+                  <span style="color:#E11D48;"><i class="fa-solid fa-fire"></i> Segera Habis</span>
+                  <span style="color:#94A3B8;">4.9 <i class="fa-solid fa-star" style="color:#FBBF24;"></i></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flash-card" onclick="openProductModal('Susu UHT Full Cream &amp; Minuman Segar 1L', 'Rp16.500', 'Rp24.000', '31%', 'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=400&q=80', 'Wmart Minuman', 'Banda Aceh', '4.8', '2,1rb+')">
+            <div class="flash-img-wrap">
+              <img class="flash-img" src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=400&q=80" alt="Susu &amp; Minuman Segar" />
+              <span class="flash-disc-badge">-31%</span>
+              <span class="flash-bolt-badge"><i class="fa-solid fa-bolt"></i></span>
+            </div>
+            <div class="flash-body">
+              <div>
+                <h4 class="flash-title">Susu UHT Full Cream &amp; Minuman Segar 1L</h4>
+                <div class="flash-price">Rp16.500</div>
+                <div class="flash-original">Rp24.000</div>
+              </div>
+              <div class="stock-wrap">
+                <div class="stock-track orange"><div class="stock-fill" style="width:74%;"></div></div>
+                <div class="stock-meta">
+                  <span style="color:#475569;">Tersisa 9</span>
+                  <span style="color:#94A3B8;">4.8 <i class="fa-solid fa-star" style="color:#FBBF24;"></i></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flash-card" onclick="openProductModal('Minyak Goreng &amp; Bumbu Dapur Hemat 2L', 'Rp32.000', 'Rp48.000', '33%', 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=400&q=80', 'Wmart Dapur &amp; Bahan', 'Medan', '4.9', '1,8rb+')">
+            <div class="flash-img-wrap">
+              <img class="flash-img" src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=400&q=80" alt="Minyak Goreng &amp; Bumbu Dapur" />
+              <span class="flash-disc-badge">-33%</span>
+              <span class="flash-bolt-badge"><i class="fa-solid fa-bolt"></i></span>
+            </div>
+            <div class="flash-body">
+              <div>
+                <h4 class="flash-title">Minyak Goreng &amp; Bumbu Dapur Hemat 2L</h4>
+                <div class="flash-price">Rp32.000</div>
+                <div class="flash-original">Rp48.000</div>
+              </div>
+              <div class="stock-wrap">
+                <div class="stock-track orange"><div class="stock-fill" style="width:65%;"></div></div>
+                <div class="stock-meta">
+                  <span style="color:#475569;">Lagi Laris</span>
+                  <span style="color:#94A3B8;">4.9 <i class="fa-solid fa-star" style="color:#FBBF24;"></i></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flash-card" onclick="openProductModal('Sabun Mandi &amp; Perawatan Diri 450ml', 'Rp27.500', 'Rp45.000', '39%', 'https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=400&q=80', 'Wmart Perawatan Diri', 'Banda Aceh', '4.9', '4rb+')">
+            <div class="flash-img-wrap">
+              <img class="flash-img" src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=400&q=80" alt="Perawatan Diri &amp; Kebersihan" />
+              <span class="flash-disc-badge">-39%</span>
+              <span class="flash-bolt-badge"><i class="fa-solid fa-bolt"></i></span>
+            </div>
+            <div class="flash-body">
+              <div>
+                <h4 class="flash-title">Sabun Mandi &amp; Perawatan Diri 450ml</h4>
+                <div class="flash-price">Rp27.500</div>
+                <div class="flash-original">Rp45.000</div>
+              </div>
+              <div class="stock-wrap">
+                <div class="stock-track"><div class="stock-fill hot" style="width:91%;"></div></div>
+                <div class="stock-meta">
+                  <span style="color:#E11D48;"><i class="fa-solid fa-fire"></i> Segera Habis</span>
+                  <span style="color:#94A3B8;">4.9 <i class="fa-solid fa-star" style="color:#FBBF24;"></i></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="fs-more-card" onclick="showToast('Membuka semua produk Flash Sale!')">
+            <span class="fs-more-circle"><i class="fa-solid fa-arrow-right"></i></span>
+            <span style="font-size:11.5px;font-weight:800;line-height:1.25;text-align:center;">Lihat<br/>Semua</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 7. PRODUK TERBARU -->
+      <section class="newest-section animate-fade-in-up delay-4">
+        <div class="newest-header">
+          <h3 class="newest-title">
+            Produk Terbaru
+            <span class="newest-title-badge"><i class="fa-solid fa-sparkles"></i> NEW</span>
+          </h3>
+        </div>
+
+        <div class="newest-track no-scrollbar">
+          <article class="new-prod-card" onclick="openProductModal('Kopi Arabika Gayo Premium 250g', 'Rp58.000', 'Rp72.000', '19%', 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=400&q=80', 'Wmart Minuman', 'Banda Aceh', '5.0', '120+')">
+            <div class="new-prod-img-wrap">
+              <img class="new-prod-img" src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=400&q=80" alt="Kopi Arabika Gayo" />
+              <span class="new-pill">BARU</span>
+              <button type="button" class="new-wish-btn" aria-label="Favorit" onclick="event.stopPropagation(); toggleWishlist(this, 'Kopi Arabika Gayo Premium')">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+            </div>
+            <div class="new-prod-body">
+              <div>
+                <div class="new-prod-cat">Minuman</div>
+                <h4 class="new-prod-title">Kopi Arabika Gayo Premium 250g</h4>
+              </div>
+              <div class="new-prod-bottom">
+                <div>
+                  <div class="new-prod-price">Rp58.000</div>
+                  <div class="new-prod-meta"><i class="fa-solid fa-star" style="color:#FBBF24;"></i> 5.0 • 120+ terjual</div>
+                </div>
+                <button type="button" class="new-add-btn" aria-label="Tambah ke keranjang" onclick="event.stopPropagation(); quickAddCart('Kopi Arabika Gayo Premium')">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="new-prod-card" onclick="openProductModal('Granola Madu &amp; Almond Panggang 350g', 'Rp42.500', 'Rp55.000', '23%', 'https://images.unsplash.com/photo-1517093728432-a0440f8d45af?auto=format&fit=crop&w=400&q=80', 'Wmart Makanan', 'Banda Aceh', '4.9', '86+')">
+            <div class="new-prod-img-wrap">
+              <img class="new-prod-img" src="https://images.unsplash.com/photo-1517093728432-a0440f8d45af?auto=format&fit=crop&w=400&q=80" alt="Granola Madu Almond" />
+              <span class="new-pill">BARU</span>
+              <button type="button" class="new-wish-btn" aria-label="Favorit" onclick="event.stopPropagation(); toggleWishlist(this, 'Granola Madu &amp; Almond')">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+            </div>
+            <div class="new-prod-body">
+              <div>
+                <div class="new-prod-cat">Makanan Sehat</div>
+                <h4 class="new-prod-title">Granola Madu &amp; Almond Panggang 350g</h4>
+              </div>
+              <div class="new-prod-bottom">
+                <div>
+                  <div class="new-prod-price">Rp42.500</div>
+                  <div class="new-prod-meta"><i class="fa-solid fa-star" style="color:#FBBF24;"></i> 4.9 • 86+ terjual</div>
+                </div>
+                <button type="button" class="new-add-btn" aria-label="Tambah ke keranjang" onclick="event.stopPropagation(); quickAddCart('Granola Madu &amp; Almond')">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="new-prod-card" onclick="openProductModal('Botol Minum Vacuum Stainless 750ml', 'Rp79.000', 'Rp115.000', '31%', 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=400&q=80', 'Wmart Rumah', 'Medan', '4.9', '210+')">
+            <div class="new-prod-img-wrap">
+              <img class="new-prod-img" src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=400&q=80" alt="Botol Minum Stainless" />
+              <span class="new-pill">BARU</span>
+              <button type="button" class="new-wish-btn" aria-label="Favorit" onclick="event.stopPropagation(); toggleWishlist(this, 'Botol Minum Vacuum Stainless')">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+            </div>
+            <div class="new-prod-body">
+              <div>
+                <div class="new-prod-cat">Kebutuhan Rumah</div>
+                <h4 class="new-prod-title">Botol Minum Vacuum Stainless 750ml</h4>
+              </div>
+              <div class="new-prod-bottom">
+                <div>
+                  <div class="new-prod-price">Rp79.000</div>
+                  <div class="new-prod-meta"><i class="fa-solid fa-star" style="color:#FBBF24;"></i> 4.9 • 210+ terjual</div>
+                </div>
+                <button type="button" class="new-add-btn" aria-label="Tambah ke keranjang" onclick="event.stopPropagation(); quickAddCart('Botol Minum Vacuum Stainless')">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="new-prod-card" onclick="openProductModal('Serum Wajah Vitamin C Brightening 30ml', 'Rp65.000', 'Rp89.000', '27%', 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=400&q=80', 'Wmart Perawatan Diri', 'Banda Aceh', '4.8', '145+')">
+            <div class="new-prod-img-wrap">
+              <img class="new-prod-img" src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=400&q=80" alt="Serum Wajah Vitamin C" />
+              <span class="new-pill">BARU</span>
+              <button type="button" class="new-wish-btn" aria-label="Favorit" onclick="event.stopPropagation(); toggleWishlist(this, 'Serum Wajah Vitamin C')">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+            </div>
+            <div class="new-prod-body">
+              <div>
+                <div class="new-prod-cat">Perawatan Diri</div>
+                <h4 class="new-prod-title">Serum Wajah Vitamin C Brightening 30ml</h4>
+              </div>
+              <div class="new-prod-bottom">
+                <div>
+                  <div class="new-prod-price">Rp65.000</div>
+                  <div class="new-prod-meta"><i class="fa-solid fa-star" style="color:#FBBF24;"></i> 4.8 • 145+ terjual</div>
+                </div>
+                <button type="button" class="new-add-btn" aria-label="Tambah ke keranjang" onclick="event.stopPropagation(); quickAddCart('Serum Wajah Vitamin C')">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="new-prod-card" onclick="openProductModal('Sereal Cokelat Renyah Family Pack 500g', 'Rp34.000', 'Rp46.000', '26%', 'https://images.unsplash.com/photo-1521483451569-e33803c0330c?auto=format&fit=crop&w=400&q=80', 'Wmart Makanan', 'Banda Aceh', '4.9', '98+')">
+            <div class="new-prod-img-wrap">
+              <img class="new-prod-img" src="https://images.unsplash.com/photo-1521483451569-e33803c0330c?auto=format&fit=crop&w=400&q=80" alt="Sereal Cokelat Renyah" />
+              <span class="new-pill">BARU</span>
+              <button type="button" class="new-wish-btn" aria-label="Favorit" onclick="event.stopPropagation(); toggleWishlist(this, 'Sereal Cokelat Renyah')">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+            </div>
+            <div class="new-prod-body">
+              <div>
+                <div class="new-prod-cat">Dapur &amp; Bahan</div>
+                <h4 class="new-prod-title">Sereal Cokelat Renyah Family Pack 500g</h4>
+              </div>
+              <div class="new-prod-bottom">
+                <div>
+                  <div class="new-prod-price">Rp34.000</div>
+                  <div class="new-prod-meta"><i class="fa-solid fa-star" style="color:#FBBF24;"></i> 4.9 • 98+ terjual</div>
+                </div>
+                <button type="button" class="new-add-btn" aria-label="Tambah ke keranjang" onclick="event.stopPropagation(); quickAddCart('Sereal Cokelat Renyah')">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 8. PRODUK SEDANG DISKON -->
+      <section class="discount-section animate-fade-in-up delay-4">
+        <div class="discount-header">
+          <h3 class="discount-title">
+            Produk Sedang Diskon
+            <span class="discount-title-badge"><i class="fa-solid fa-percent"></i> HEMAT</span>
+          </h3>
+        </div>
+
+        <div class="discount-track no-scrollbar">
+          <article class="disc-prod-card" onclick="openProductModal('Beras Ramos Super Wangi 5kg', 'Rp64.500', 'Rp89.000', '28%', 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=80', 'Wmart Dapur &amp; Bahan', 'Banda Aceh', '4.9', '1,4rb+')">
+            <div class="disc-prod-img-wrap">
+              <img class="disc-prod-img" src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=80" alt="Beras Ramos Super Wangi" />
+              <span class="disc-tag-pill">-28%</span>
+            </div>
+            <div class="disc-prod-body">
+              <div>
+                <div class="disc-prod-cat">Dapur &amp; Bahan</div>
+                <h4 class="disc-prod-title">Beras Ramos Super Wangi 5kg</h4>
+              </div>
+              <div class="disc-prod-prices">
+                <span class="disc-prod-price">Rp64.500</span>
+                <span class="disc-prod-old">Rp89.000</span>
+              </div>
+              <div class="disc-prod-bottom">
+                <span class="disc-prod-meta"><i class="fa-solid fa-tag" style="color:#E11D48;"></i> Hemat Rp24,5rb</span>
+                <button type="button" class="disc-add-btn" aria-label="Tambah ke keranjang" onclick="event.stopPropagation(); quickAddCart('Beras Ramos Super Wangi')">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="disc-prod-card" onclick="openProductModal('Paket Teh Celup &amp; Madu Murni', 'Rp29.000', 'Rp46.000', '37%', 'https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=400&q=80', 'Wmart Minuman', 'Banda Aceh', '4.8', '640+')">
+            <div class="disc-prod-img-wrap">
+              <img class="disc-prod-img" src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=400&q=80" alt="Teh Celup &amp; Madu" />
+              <span class="disc-tag-pill">-37%</span>
+            </div>
+            <div class="disc-prod-body">
+              <div>
+                <div class="disc-prod-cat">Minuman</div>
+                <h4 class="disc-prod-title">Paket Teh Celup &amp; Madu Murni</h4>
+              </div>
+              <div class="disc-prod-prices">
+                <span class="disc-prod-price">Rp29.000</span>
+                <span class="disc-prod-old">Rp46.000</span>
+              </div>
+              <div class="disc-prod-bottom">
+                <span class="disc-prod-meta"><i class="fa-solid fa-tag" style="color:#E11D48;"></i> Hemat Rp17rb</span>
+                <button type="button" class="disc-add-btn" aria-label="Tambah ke keranjang" onclick="event.stopPropagation(); quickAddCart('Paket Teh Celup &amp; Madu')">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="disc-prod-card" onclick="openProductModal('Detergen Cair Konsentrat 1.5L', 'Rp23.500', 'Rp38.000', '38%', 'https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=400&q=80', 'Wmart Kebersihan', 'Medan', '4.9', '920+')">
+            <div class="disc-prod-img-wrap">
+              <img class="disc-prod-img" src="https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=400&q=80" alt="Detergen Cair Konsentrat" />
+              <span class="disc-tag-pill">-38%</span>
+            </div>
+            <div class="disc-prod-body">
+              <div>
+                <div class="disc-prod-cat">Kebersihan</div>
+                <h4 class="disc-prod-title">Detergen Cair Konsentrat 1.5L</h4>
+              </div>
+              <div class="disc-prod-prices">
+                <span class="disc-prod-price">Rp23.500</span>
+                <span class="disc-prod-old">Rp38.000</span>
+              </div>
+              <div class="disc-prod-bottom">
+                <span class="disc-prod-meta"><i class="fa-solid fa-tag" style="color:#E11D48;"></i> Hemat Rp14,5rb</span>
+                <button type="button" class="disc-add-btn" aria-label="Tambah ke keranjang" onclick="event.stopPropagation(); quickAddCart('Detergen Cair Konsentrat')">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="disc-prod-card" onclick="openProductModal('Biskuit Mentega Klasik Kaleng 400g', 'Rp31.000', 'Rp49.000', '37%', 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=400&q=80', 'Wmart Makanan', 'Banda Aceh', '4.9', '730+')">
+            <div class="disc-prod-img-wrap">
+              <img class="disc-prod-img" src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=400&q=80" alt="Biskuit Mentega Klasik" />
+              <span class="disc-tag-pill">-37%</span>
+            </div>
+            <div class="disc-prod-body">
+              <div>
+                <div class="disc-prod-cat">Makanan</div>
+                <h4 class="disc-prod-title">Biskuit Mentega Klasik Kaleng 400g</h4>
+              </div>
+              <div class="disc-prod-prices">
+                <span class="disc-prod-price">Rp31.000</span>
+                <span class="disc-prod-old">Rp49.000</span>
+              </div>
+              <div class="disc-prod-bottom">
+                <span class="disc-prod-meta"><i class="fa-solid fa-tag" style="color:#E11D48;"></i> Hemat Rp18rb</span>
+                <button type="button" class="disc-add-btn" aria-label="Tambah ke keranjang" onclick="event.stopPropagation(); quickAddCart('Biskuit Mentega Klasik')">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="disc-prod-card" onclick="openProductModal('Lotion Pelembap Aloe Vera 300ml', 'Rp26.000', 'Rp42.000', '38%', 'https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=400&q=80', 'Wmart Perawatan Diri', 'Banda Aceh', '4.8', '510+')">
+            <div class="disc-prod-img-wrap">
+              <img class="disc-prod-img" src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=400&q=80" alt="Lotion Pelembap Aloe Vera" />
+              <span class="disc-tag-pill">-38%</span>
+            </div>
+            <div class="disc-prod-body">
+              <div>
+                <div class="disc-prod-cat">Perawatan Diri</div>
+                <h4 class="disc-prod-title">Lotion Pelembap Aloe Vera 300ml</h4>
+              </div>
+              <div class="disc-prod-prices">
+                <span class="disc-prod-price">Rp26.000</span>
+                <span class="disc-prod-old">Rp42.000</span>
+              </div>
+              <div class="disc-prod-bottom">
+                <span class="disc-prod-meta"><i class="fa-solid fa-tag" style="color:#E11D48;"></i> Hemat Rp16rb</span>
+                <button type="button" class="disc-add-btn" aria-label="Tambah ke keranjang" onclick="event.stopPropagation(); quickAddCart('Lotion Pelembap Aloe Vera')">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 9. PRODUK TERLARIS -->
+      <section class="bestseller-section animate-fade-in-up delay-4">
+        <div class="bestseller-header">
+          <h3 class="bestseller-title">
+            Produk Terlaris
+            <span class="bestseller-title-badge"><i class="fa-solid fa-crown"></i> TOP</span>
+          </h3>
+        </div>
+
+        <div class="bestseller-track no-scrollbar">
+          <article class="best-prod-card" onclick="openProductModal('Telur Ayam Kampung Omega-3 (10 Butir)', 'Rp28.500', 'Rp34.000', '16%', 'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=400&q=80', 'Wmart Segar', 'Banda Aceh', '5.0', '5,2rb+')">
+            <div class="best-prod-img-wrap">
+              <img class="best-prod-img" src="https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=400&q=80" alt="Telur Ayam Kampung Omega-3" />
+              <span class="best-rank-badge"><i class="fa-solid fa-trophy"></i> #1</span>
+            </div>
+            <div class="best-prod-body">
+              <div>
+                <div class="best-prod-cat">Bahan Segar</div>
+                <h4 class="best-prod-title">Telur Ayam Kampung Omega-3 (10 Butir)</h4>
+              </div>
+              <div class="best-prod-bottom">
+                <div>
+                  <div class="best-prod-price">Rp28.500</div>
+                  <div class="best-prod-meta"><i class="fa-solid fa-fire" style="color:#F59E0B;"></i> 5,2rb+ terjual</div>
+                </div>
+                <button type="button" class="best-add-btn" aria-label="Tambah ke keranjang" onclick="event.stopPropagation(); quickAddCart('Telur Ayam Kampung Omega-3')">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="best-prod-card" onclick="openProductModal('Air Mineral Pegunungan Dus 24x600ml', 'Rp46.000', 'Rp54.000', '15%', 'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=400&q=80', 'Wmart Minuman', 'Banda Aceh', '4.9', '4,8rb+')">
+            <div class="best-prod-img-wrap">
+              <img class="best-prod-img" src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=400&q=80" alt="Air Mineral Pegunungan" />
+              <span class="best-rank-badge"><i class="fa-solid fa-trophy"></i> #2</span>
+            </div>
+            <div class="best-prod-body">
+              <div>
+                <div class="best-prod-cat">Minuman</div>
+                <h4 class="best-prod-title">Air Mineral Pegunungan Dus 24x600ml</h4>
+              </div>
+              <div class="best-prod-bottom">
+                <div>
+                  <div class="best-prod-price">Rp46.000</div>
+                  <div class="best-prod-meta"><i class="fa-solid fa-fire" style="color:#F59E0B;"></i> 4,8rb+ terjual</div>
+                </div>
+                <button type="button" class="best-add-btn" aria-label="Tambah ke keranjang" onclick="event.stopPropagation(); quickAddCart('Air Mineral Pegunungan')">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="best-prod-card" onclick="openProductModal('Gula Pasir Kristal Putih Premium 1kg', 'Rp17.500', 'Rp20.000', '13%', 'https://images.unsplash.com/photo-1622484212850-eb596d769edc?auto=format&fit=crop&w=400&q=80', 'Wmart Dapur &amp; Bahan', 'Medan', '4.9', '4,1rb+')">
+            <div class="best-prod-img-wrap">
+              <img class="best-prod-img" src="https://images.unsplash.com/photo-1622484212850-eb596d769edc?auto=format&fit=crop&w=400&q=80" alt="Gula Pasir Kristal Putih" />
+              <span class="best-rank-badge"><i class="fa-solid fa-trophy"></i> #3</span>
+            </div>
+            <div class="best-prod-body">
+              <div>
+                <div class="best-prod-cat">Dapur &amp; Bahan</div>
+                <h4 class="best-prod-title">Gula Pasir Kristal Putih Premium 1kg</h4>
+              </div>
+              <div class="best-prod-bottom">
+                <div>
+                  <div class="best-prod-price">Rp17.500</div>
+                  <div class="best-prod-meta"><i class="fa-solid fa-fire" style="color:#F59E0B;"></i> 4,1rb+ terjual</div>
+                </div>
+                <button type="button" class="best-add-btn" aria-label="Tambah ke keranjang" onclick="event.stopPropagation(); quickAddCart('Gula Pasir Kristal Putih')">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="best-prod-card" onclick="openProductModal('Tisu Wajah Lembut 3 Ply (Pack 4)', 'Rp33.000', 'Rp42.000', '21%', 'https://images.unsplash.com/photo-1584556812952-905ffd0c611a?auto=format&fit=crop&w=400&q=80', 'Wmart Kebersihan', 'Banda Aceh', '4.9', '3,6rb+')">
+            <div class="best-prod-img-wrap">
+              <img class="best-prod-img" src="https://images.unsplash.com/photo-1584556812952-905ffd0c611a?auto=format&fit=crop&w=400&q=80" alt="Tisu Wajah Lembut" />
+              <span class="best-rank-badge"><i class="fa-solid fa-medal"></i> #4</span>
+            </div>
+            <div class="best-prod-body">
+              <div>
+                <div class="best-prod-cat">Kebersihan</div>
+                <h4 class="best-prod-title">Tisu Wajah Lembut 3 Ply (Pack 4)</h4>
+              </div>
+              <div class="best-prod-bottom">
+                <div>
+                  <div class="best-prod-price">Rp33.000</div>
+                  <div class="best-prod-meta"><i class="fa-solid fa-fire" style="color:#F59E0B;"></i> 3,6rb+ terjual</div>
+                </div>
+                <button type="button" class="best-add-btn" aria-label="Tambah ke keranjang" onclick="event.stopPropagation(); quickAddCart('Tisu Wajah Lembut')">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="best-prod-card" onclick="openProductModal('Mi Instan Goreng Spesial (Dus 40)', 'Rp118.000', 'Rp132.000', '11%', 'https://images.unsplash.com/photo-1612927601601-6638404737ce?auto=format&fit=crop&w=400&q=80', 'Wmart Makanan', 'Banda Aceh', '5.0', '3,3rb+')">
+            <div class="best-prod-img-wrap">
+              <img class="best-prod-img" src="https://images.unsplash.com/photo-1612927601601-6638404737ce?auto=format&fit=crop&w=400&q=80" alt="Mi Instan Goreng Spesial" />
+              <span class="best-rank-badge"><i class="fa-solid fa-medal"></i> #5</span>
+            </div>
+            <div class="best-prod-body">
+              <div>
+                <div class="best-prod-cat">Makanan</div>
+                <h4 class="best-prod-title">Mi Instan Goreng Spesial (Dus 40)</h4>
+              </div>
+              <div class="best-prod-bottom">
+                <div>
+                  <div class="best-prod-price">Rp118.000</div>
+                  <div class="best-prod-meta"><i class="fa-solid fa-fire" style="color:#F59E0B;"></i> 3,3rb+ terjual</div>
+                </div>
+                <button type="button" class="best-add-btn" aria-label="Tambah ke keranjang" onclick="event.stopPropagation(); quickAddCart('Mi Instan Goreng Spesial')">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 9B. SWIPER SLIDE IMAGE (CENTER SLIDE + LOOP + SMOOTH COVERFLOW) -->
+      <section class="promo-swiper-section animate-fade-in-up delay-4" aria-label="Banner Promosi Wmart">
+        <div id="promoSwiperTrack" class="promo-swiper-track no-scrollbar">
+          <div class="promo-swiper-item" data-real-index="0" onclick="handlePromoSlideClick(0, 'Membuka Promo Kucing Penyihir Wmart!')">
+            <img class="promo-swiper-img" src="https://i.ibb.co.com/bMz8BLqJ/Banner-Promosi-Wmart-Kucing-Penyihir.png" alt="Banner Promosi Wmart Kucing Penyihir" loading="lazy" />
+            <span class="promo-swiper-sheen"></span>
+          </div>
+          <div class="promo-swiper-item" data-real-index="1" onclick="handlePromoSlideClick(1, 'Belanja Seru Bersama Wmart Indonesia!')">
+            <img class="promo-swiper-img" src="https://i.ibb.co.com/JjfVXDDf/Promo-Ceria-Wmart-Indonesia.png" alt="Belanja Seru Bersama Wmart Indonesia" loading="lazy" />
+            <span class="promo-swiper-sheen"></span>
+          </div>
+          <div class="promo-swiper-item" data-real-index="2" onclick="handlePromoSlideClick(2, 'Wmart Indonesia - Solusi Belanja Cerdas!')">
+            <img class="promo-swiper-img" src="https://i.ibb.co.com/5XRk3HNJ/Wmart-Indonesia-Solusi-Belanja-Cerdas.png" alt="Wmart Indonesia Solusi Belanja Cerdas" loading="lazy" />
+            <span class="promo-swiper-sheen"></span>
+          </div>
+        </div>
+
+        <div id="promoSwiperDots" class="promo-swiper-dots">
+          <button type="button" class="promo-swiper-dot active" aria-label="Slide 1" onclick="goToPromoSwiper(0)"></button>
+          <button type="button" class="promo-swiper-dot" aria-label="Slide 2" onclick="goToPromoSwiper(1)"></button>
+          <button type="button" class="promo-swiper-dot" aria-label="Slide 3" onclick="goToPromoSwiper(2)"></button>
+        </div>
+      </section>
+
+      <!-- 10. KATEGORI PRODUK -->
+    <section id="categoryCatalogSection" class="category-catalog-section">
+        <div class="category-catalog-header">
+          <h3 class="category-catalog-title">
+            Kategori Produk
+            <span class="category-catalog-badge"><i class="fa-solid fa-layer-group"></i> GRID</span>
+          </h3>
+        </div>
+
+        <!-- Sticky Wrapper untuk Tab Menu Kategori -->
+        <div id="categoryTabsSticky" class="category-tabs-sticky">
+          <div id="categoryTabsTrack" class="category-tabs-track no-scrollbar">
+            <button type="button" class="cat-tab-btn active" data-cat="Semua" onclick="setActiveCategoryTab('Semua', this)">
+              <i class="fa-solid fa-border-all"></i> Semua
+            </button>
+            <button type="button" class="cat-tab-btn" data-cat="Makanan" onclick="setActiveCategoryTab('Makanan', this)">
+              <i class="fa-solid fa-utensils"></i> Makanan
+            </button>
+            <button type="button" class="cat-tab-btn" data-cat="Minuman" onclick="setActiveCategoryTab('Minuman', this)">
+              <i class="fa-solid fa-mug-hot"></i> Minuman
+            </button>
+            <button type="button" class="cat-tab-btn" data-cat="Dapur & Bahan" onclick="setActiveCategoryTab('Dapur & Bahan', this)">
+              <i class="fa-solid fa-kitchen-set"></i> Dapur &amp; Bahan
+            </button>
+            <button type="button" class="cat-tab-btn" data-cat="Ibu & Anak" onclick="setActiveCategoryTab('Ibu & Anak', this)">
+              <i class="fa-solid fa-baby-carriage"></i> Ibu &amp; Anak
+            </button>
+            <button type="button" class="cat-tab-btn" data-cat="Kesehatan & Kebersihan" onclick="setActiveCategoryTab('Kesehatan & Kebersihan', this)">
+              <i class="fa-solid fa-pump-soap"></i> Kesehatan &amp; Kebersihan
+            </button>
+            <button type="button" class="cat-tab-btn" data-cat="Kebutuhan Rumah" onclick="setActiveCategoryTab('Kebutuhan Rumah', this)">
+              <i class="fa-solid fa-house-chimney"></i> Kebutuhan Rumah
+            </button>
+            <button type="button" class="cat-tab-btn" data-cat="Perawatan Diri" onclick="setActiveCategoryTab('Perawatan Diri', this)">
+              <i class="fa-solid fa-spa"></i> Perawatan Diri
+            </button>
+            <button type="button" class="cat-tab-btn" data-cat="Makanan Hewan" onclick="setActiveCategoryTab('Makanan Hewan', this)">
+              <i class="fa-solid fa-paw"></i> Makanan Hewan
+            </button>
+            <button type="button" class="cat-tab-btn" data-cat="Obat-obatan" onclick="setActiveCategoryTab('Obat-obatan', this)">
+              <i class="fa-solid fa-capsules"></i> Obat-obatan
+            </button>
+            <button type="button" class="cat-tab-btn" data-cat="Lainnya" onclick="setActiveCategoryTab('Lainnya', this)">
+              <i class="fa-solid fa-grip"></i> Lainnya
+            </button>
+          </div>
+        </div>
+
+        <div class="category-grid-wrap">
+          <div id="categoryGrid2" class="category-grid-2"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 11. BOTTOM NAV -->
+    <nav id="bottomNav" class="bottom-nav">
+      <div class="nav-grid">
+        <button type="button" class="nav-btn active" onclick="setActiveTab(this, 'Beranda Home')">
+          <i class="fa-solid fa-house"></i><span>Home</span>
+        </button>
+        <button type="button" class="nav-btn" onclick="setActiveTab(this, 'Feed &amp; Inspirasi')">
+          <i class="fa-solid fa-grip"></i><span>Feed</span>
+        </button>
+        <button type="button" class="nav-btn" onclick="setActiveTab(this, 'Official Store')">
+          <i class="fa-solid fa-cart-shopping"></i><span>Official Store</span>
+        </button>
+        <button type="button" class="nav-btn" onclick="setActiveTab(this, 'Wishlist Saya')">
+          <i class="fa-regular fa-heart"></i><span>Wishlist</span>
+        </button>
+        <button type="button" class="nav-btn" onclick="setActiveTab(this, 'Daftar Transaksi')">
+          <i class="fa-regular fa-user"></i><span>Transaksi</span>
+        </button>
+        <span id="navIndicator" class="nav-indicator"></span>
+      </div>
+    </nav>
+
+    <!-- MODAL ALAMAT -->
+    <div id="addressModal" class="modal-backdrop hidden">
+      <div class="modal-card modal-pad">
+        <div class="modal-header">
+          <h3 class="modal-title">Pilih Alamat Pengiriman</h3>
+          <button type="button" class="modal-close" onclick="closeAddressModal()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <button type="button" class="address-option selected" onclick="selectAddress('Rumah')">
+          <i class="fa-solid fa-house" style="color:var(--wmart);margin-top:2px;"></i>
+          <div>
+            <div style="font-size:13.5px;font-weight:800;color:#0F172A;">Rumah <span style="margin-left:4px;font-size:10px;background:var(--wmart);color:#fff;padding:2px 8px;border-radius:9999px;">Utama</span></div>
+            <p style="margin:2px 0 0;font-size:11.5px;color:#475569;">Jl. Sudirman No. 45, Banda Aceh</p>
+          </div>
+        </button>
+        <button type="button" class="address-option" onclick="selectAddress('Kantor')">
+          <i class="fa-solid fa-building" style="color:#64748B;margin-top:2px;"></i>
+          <div>
+            <div style="font-size:13.5px;font-weight:800;color:#0F172A;">Kantor</div>
+            <p style="margin:2px 0 0;font-size:11.5px;color:#475569;">Gedung Menara Oranye Lt. 3, Pusat Kota</p>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- MODAL PRODUK -->
+    <div id="productModal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="prod-modal-img-wrap">
+          <img id="modalProdImg" src="" alt="Produk" />
+          <button type="button" class="prod-modal-close" onclick="closeProductModal()"><i class="fa-solid fa-xmark"></i></button>
+          <span class="prod-modal-badge"><i class="fa-solid fa-bolt"></i> FLASH SALE</span>
+        </div>
+        <div class="modal-pad">
+          <div style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#64748B;margin-bottom:4px;">
+            <i class="fa-solid fa-circle-check" style="color:var(--wmart);"></i>
+            <span id="modalProdShop">Official Store</span><span>•</span><span id="modalProdCity">Jakarta</span>
+          </div>
+          <h4 id="modalProdTitle" style="margin:0;font-size:15.5px;font-weight:800;color:#0F172A;line-height:1.35;"></h4>
+          <div style="margin-top:8px;display:flex;align-items:center;gap:8px;">
+            <span id="modalProdPrice" style="font-size:20px;font-weight:900;color:#0F172A;"></span>
+            <span id="modalProdDiscount" style="background:#FFE4E6;color:#E11D48;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:6px;"></span>
+            <span id="modalProdOriginal" style="font-size:12px;color:#94A3B8;text-decoration:line-through;"></span>
+          </div>
+          <div style="margin-top:8px;display:flex;align-items:center;gap:8px;font-size:11.5px;color:#475569;font-weight:500;">
+            <span><i class="fa-solid fa-star" style="color:#FBBF24;"></i> <strong id="modalProdRating" style="color:#1E293B;">4.9</strong></span>
+            <span>•</span>
+            <span>Terjual <strong id="modalProdSold" style="color:#1E293B;">2rb+</strong></span>
+          </div>
+          <div class="prod-modal-actions">
+            <button type="button" class="btn-primary" onclick="addToCartFromModal()">
+              <i class="fa-solid fa-cart-plus"></i> + Keranjang
+            </button>
+            <button type="button" class="btn-outline" onclick="closeProductModal(); showToast('Menuju halaman pembayaran instan!')">
+              Beli
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL DAFTAR MEMBER -->
+    <div id="memberModal" class="modal-backdrop hidden">
+      <div class="modal-card modal-pad">
+        <div class="modal-header">
+          <h3 class="modal-title">Daftar Member Wmart</h3>
+          <button type="button" class="modal-close" onclick="closeMemberModal()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <p style="margin:0 0 12px;font-size:12px;color:#475569;">Lengkapi data singkat untuk mengaktifkan kartu member digital &amp; benefit Rewards Gold.</p>
+        <input id="memberInputName" type="text" class="form-input" placeholder="Nama lengkap Anda" />
+        <input id="memberInputPhone" type="tel" class="form-input" placeholder="Nomor WhatsApp (cth: 0812xxxx)" />
+        <div style="display:flex;gap:10px;margin-top:4px;">
+          <button type="button" class="btn-primary" onclick="submitMemberRegistration()">
+            <i class="fa-solid fa-id-card"></i> Aktifkan Member
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast">
+      <i class="fa-solid fa-circle-check" style="color:#FBBF24;"></i>
+      <span id="toastText">Notifikasi</span>
+    </div>
+  </div>
+
+  <script>
+    let cartCount = 16;
+    let toastTimer;
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    function handleSearch() {
+      const query = document.getElementById('searchInput').value.trim();
+      showToast(query ? `Mencari "${query}" di Wmart...` : 'Ketik nama produk yang ingin dicari');
+    }
+
+    let isListening = false;
+    function toggleMicListening() {
+      const micBtn = document.getElementById('micBtn');
+      const input = document.getElementById('searchInput');
+      isListening = !isListening;
+      if (isListening) {
+        micBtn.classList.add('mic-listening');
+        input.placeholder = 'Mendengarkan suara...';
+        showToast('Silakan ucapkan produk yang dicari');
+        setTimeout(() => {
+          if (isListening) {
+            isListening = false;
+            micBtn.classList.remove('mic-listening');
+            input.placeholder = 'Cari di Wmart';
+          }
+        }, 3000);
+      } else {
+        micBtn.classList.remove('mic-listening');
+        input.placeholder = 'Cari di Wmart';
+      }
+    }
+
+    function openAddressModal() { document.getElementById('addressModal').classList.remove('hidden'); }
+    function closeAddressModal() { document.getElementById('addressModal').classList.add('hidden'); }
+    function selectAddress(label) {
+      document.getElementById('selectedAddressLabel').textContent = label;
+      closeAddressModal();
+      showToast(`Alamat pengiriman diubah ke ${label}`);
+    }
+
+    let currentSlide = 0;
+    const totalSlides = 3;
+    const track = document.getElementById('bannerTrack');
+    const dots = document.querySelectorAll('#carouselDots .dot');
+
+    function updateCarousel() {
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      dots.forEach((dot, idx) => dot.classList.toggle('active', idx === currentSlide));
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      updateCarousel();
+      resetAutoPlay();
+    }
+
+    let autoPlayInterval = setInterval(() => {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      updateCarousel();
+    }, 4000);
+
+    function resetAutoPlay() {
+      clearInterval(autoPlayInterval);
+      autoPlayInterval = setInterval(() => {
+        currentSlide = (currentSlide + 1) % totalSlides;
+        updateCarousel();
+      }, 4000);
+    }
+
+    const carouselContainer = document.getElementById('carouselContainer');
+    let touchStartX = 0;
+    carouselContainer.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    carouselContainer.addEventListener('touchend', (e) => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 40) {
+        currentSlide = diff > 0 ? (currentSlide + 1) % totalSlides : (currentSlide - 1 + totalSlides) % totalSlides;
+        updateCarousel();
+        resetAutoPlay();
+      }
+    }, { passive: true });
+
+    /* =====================================================================
+       SWIPER SLIDE IMAGE: CENTER SLIDE + INFINITE LOOP + SMOOTH COVERFLOW
+    ===================================================================== */
+    const promoSwiperTrack = document.getElementById('promoSwiperTrack');
+    const promoSwiperDots = Array.from(document.querySelectorAll('#promoSwiperDots .promo-swiper-dot'));
+    let promoBaseItems = [];
+    let promoAllSlides = [];
+    let promoRealCount = 3;
+    let promoActiveSlot = 0;
+    let promoPaused = false;
+    let promoIsDragging = false;
+    let promoDragMoved = false;
+    let promoDragStartX = 0;
+    let promoDragStartScroll = 0;
+    let promoLoopTimer = null;
+    let promoRafId = null;
+
+    function buildPromoLoopSlides() {
+      if (!promoSwiperTrack) return;
+      promoBaseItems = Array.from(promoSwiperTrack.querySelectorAll('.promo-swiper-item[data-real-index]'));
+      promoRealCount = promoBaseItems.length;
+      if (promoRealCount < 2) return;
+
+      promoSwiperTrack.querySelectorAll('.is-clone').forEach((el) => el.remove());
+
+      const beforeFrag = document.createDocumentFragment();
+      const afterFrag = document.createDocumentFragment();
+
+      promoBaseItems.forEach((item, idx) => {
+        const cloneBefore = item.cloneNode(true);
+        cloneBefore.classList.add('is-clone');
+        cloneBefore.dataset.realIndex = String(idx);
+        beforeFrag.appendChild(cloneBefore);
+
+        const cloneAfter = item.cloneNode(true);
+        cloneAfter.classList.add('is-clone');
+        cloneAfter.dataset.realIndex = String(idx);
+        afterFrag.appendChild(cloneAfter);
+      });
+
+      promoSwiperTrack.insertBefore(beforeFrag, promoBaseItems[0]);
+      promoSwiperTrack.appendChild(afterFrag);
+
+      promoAllSlides = Array.from(promoSwiperTrack.querySelectorAll('.promo-swiper-item'));
+      promoActiveSlot = promoRealCount;
+      updatePromoSpacerPadding();
+      centerPromoSlot(promoActiveSlot, 'auto');
+      updatePromoCoverflow();
+    }
+
+    function updatePromoSpacerPadding() {
+      if (!promoSwiperTrack) return;
+      const sample = promoAllSlides[promoActiveSlot] || promoAllSlides[0];
+      const itemW = sample ? sample.getBoundingClientRect().width : 280;
+      const sidePad = Math.max(14, (promoSwiperTrack.clientWidth - itemW) / 2);
+      promoSwiperTrack.style.setProperty('--swiper-side-pad', `${sidePad}px`);
+    }
+
+    function getPromoSlotCenterScroll(slotIdx) {
+      const slide = promoAllSlides[slotIdx];
+      if (!slide || !promoSwiperTrack) return 0;
+      const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+      return slideCenter - promoSwiperTrack.clientWidth / 2;
+    }
+
+    function centerPromoSlot(slotIdx, behavior = 'smooth') {
+      if (!promoSwiperTrack || !promoAllSlides.length) return;
+      const clamped = Math.max(0, Math.min(promoAllSlides.length - 1, slotIdx));
+      promoActiveSlot = clamped;
+      const targetScroll = getPromoSlotCenterScroll(clamped);
+      promoSwiperTrack.scrollTo({ left: targetScroll, behavior });
+      syncPromoDots(Number(promoAllSlides[clamped].dataset.realIndex || 0));
+    }
+
+    function syncPromoDots(realIdx) {
+      promoSwiperDots.forEach((dot, idx) => dot.classList.toggle('active', idx === realIdx));
+    }
+
+    function normalizePromoLoopIfNeeded() {
+      if (!promoSwiperTrack || promoRealCount < 2) return;
+      const minBound = promoRealCount;
+      const maxBound = promoRealCount * 2 - 1;
+
+      if (promoActiveSlot < minBound) {
+        const targetSlot = promoActiveSlot + promoRealCount;
+        promoActiveSlot = targetSlot;
+        promoSwiperTrack.scrollLeft = getPromoSlotCenterScroll(targetSlot);
+        updatePromoCoverflow();
+      } else if (promoActiveSlot > maxBound) {
+        const targetSlot = promoActiveSlot - promoRealCount;
+        promoActiveSlot = targetSlot;
+        promoSwiperTrack.scrollLeft = getPromoSlotCenterScroll(targetSlot);
+        updatePromoCoverflow();
+      }
+    }
+
+    function updatePromoCoverflow() {
+      if (!promoSwiperTrack || !promoAllSlides.length) return;
+      const trackCenter = promoSwiperTrack.scrollLeft + promoSwiperTrack.clientWidth / 2;
+      const maxDist = Math.max(180, promoSwiperTrack.clientWidth * 0.62);
+
+      let closestIdx = promoActiveSlot;
+      let closestDist = Infinity;
+
+      promoAllSlides.forEach((slide, idx) => {
+        const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+        const dist = slideCenter - trackCenter;
+        const absDist = Math.abs(dist);
+        if (absDist < closestDist) {
+          closestDist = absDist;
+          closestIdx = idx;
+        }
+
+        const ratio = Math.min(1, absDist / maxDist);
+        const scale = 1 - ratio * 0.14;
+        const opacity = 1 - ratio * 0.42;
+        const translateY = ratio * 8;
+        const rotateY = Math.max(-9, Math.min(9, (dist / maxDist) * -9));
+
+        slide.style.transform = `translateY(${translateY.toFixed(2)}px) scale(${scale.toFixed(3)}) rotateY(${rotateY.toFixed(2)}deg)`;
+        slide.style.opacity = opacity.toFixed(3);
+        slide.style.zIndex = String(Math.round((1 - ratio) * 20) + 1);
+      });
+
+      promoActiveSlot = closestIdx;
+      const activeSlide = promoAllSlides[closestIdx];
+      promoAllSlides.forEach((s, i) => s.classList.toggle('is-active', i === closestIdx));
+      if (activeSlide) {
+        syncPromoDots(Number(activeSlide.dataset.realIndex || 0));
+      }
+    }
+
+    function goToPromoSwiper(realIdx) {
+      if (!promoAllSlides.length) return;
+      const targetSlot = promoRealCount + (realIdx % promoRealCount);
+      centerPromoSlot(targetSlot, 'smooth');
+      resetPromoSwiperAuto();
+    }
+
+    function handlePromoSlideClick(realIdx, msg) {
+      if (promoDragMoved) return;
+      const currentReal = Number((promoAllSlides[promoActiveSlot] || {}).dataset?.realIndex || 0);
+      if (currentReal !== realIdx) {
+        goToPromoSwiper(realIdx);
+      } else {
+        showToast(msg);
+      }
+    }
+
+    let promoSwiperAuto = setInterval(() => {
+      if (promoPaused || promoIsDragging || !promoAllSlides.length) return;
+      centerPromoSlot(promoActiveSlot + 1, 'smooth');
+    }, 3400);
+
+    function resetPromoSwiperAuto() {
+      clearInterval(promoSwiperAuto);
+      promoSwiperAuto = setInterval(() => {
+        if (promoPaused || promoIsDragging || !promoAllSlides.length) return;
+        centerPromoSlot(promoActiveSlot + 1, 'smooth');
+      }, 3400);
+    }
+
+    if (promoSwiperTrack) {
+      promoSwiperTrack.addEventListener('scroll', () => {
+        if (promoRafId) cancelAnimationFrame(promoRafId);
+        promoRafId = requestAnimationFrame(updatePromoCoverflow);
+
+        clearTimeout(promoLoopTimer);
+        promoLoopTimer = setTimeout(() => {
+          normalizePromoLoopIfNeeded();
+        }, 160);
+      }, { passive: true });
+
+      promoSwiperTrack.addEventListener('mouseenter', () => { promoPaused = true; });
+      promoSwiperTrack.addEventListener('mouseleave', () => {
+        promoPaused = false;
+        promoIsDragging = false;
+        promoSwiperTrack.classList.remove('is-dragging');
+      });
+
+      promoSwiperTrack.addEventListener('touchstart', () => { promoPaused = true; }, { passive: true });
+      promoSwiperTrack.addEventListener('touchend', () => {
+        normalizePromoLoopIfNeeded();
+        setTimeout(() => { promoPaused = false; }, 1100);
+        resetPromoSwiperAuto();
+      }, { passive: true });
+
+      promoSwiperTrack.addEventListener('mousedown', (e) => {
+        promoIsDragging = true;
+        promoDragMoved = false;
+        promoPaused = true;
+        promoDragStartX = e.pageX - promoSwiperTrack.offsetLeft;
+        promoDragStartScroll = promoSwiperTrack.scrollLeft;
+        promoSwiperTrack.classList.add('is-dragging');
+      });
+
+      promoSwiperTrack.addEventListener('mousemove', (e) => {
+        if (!promoIsDragging) return;
+        const x = e.pageX - promoSwiperTrack.offsetLeft;
+        const walk = (x - promoDragStartX) * 1.35;
+        if (Math.abs(walk) > 5) promoDragMoved = true;
+        promoSwiperTrack.scrollLeft = promoDragStartScroll - walk;
+      });
+
+      const endMouseDrag = () => {
+        if (!promoIsDragging) return;
+        promoIsDragging = false;
+        promoSwiperTrack.classList.remove('is-dragging');
+        const trackCenter = promoSwiperTrack.scrollLeft + promoSwiperTrack.clientWidth / 2;
+        let closestSlot = promoActiveSlot;
+        let minDist = Infinity;
+        promoAllSlides.forEach((s, i) => {
+          const d = Math.abs((s.offsetLeft + s.offsetWidth / 2) - trackCenter);
+          if (d < minDist) {
+            minDist = d;
+            closestSlot = i;
+          }
+        });
+        centerPromoSlot(closestSlot, 'smooth');
+        setTimeout(() => {
+          normalizePromoLoopIfNeeded();
+          promoPaused = false;
+        }, 420);
+        resetPromoSwiperAuto();
+      };
+
+      promoSwiperTrack.addEventListener('mouseup', endMouseDrag);
+      window.addEventListener('mouseup', endMouseDrag);
+    }
+
+    let fsTotalSeconds = 2 * 3600 + 14 * 60 + 35;
+    function animateTick(el, value) {
+      const formatted = String(value).padStart(2, '0');
+      if (el.textContent !== formatted) {
+        el.textContent = formatted;
+        el.classList.remove('tick-pop');
+        void el.offsetWidth;
+        el.classList.add('tick-pop');
+      }
+    }
+
+    function updateFlashSaleTimer() {
+      const h = Math.floor(fsTotalSeconds / 3600);
+      const m = Math.floor((fsTotalSeconds % 3600) / 60);
+      const s = fsTotalSeconds % 60;
+      animateTick(document.getElementById('fsHour'), h);
+      animateTick(document.getElementById('fsMin'), m);
+      animateTick(document.getElementById('fsSec'), s);
+      fsTotalSeconds = fsTotalSeconds > 0 ? fsTotalSeconds - 1 : 2 * 3600 + 59 * 60 + 59;
+    }
+    setInterval(updateFlashSaleTimer, 1000);
+
+    function openProductModal(title, price, original, discount, img, shop, city, rating, sold) {
+      document.getElementById('modalProdTitle').textContent = title;
+      document.getElementById('modalProdPrice').textContent = price;
+      document.getElementById('modalProdOriginal').textContent = original;
+      document.getElementById('modalProdDiscount').textContent = '-' + discount;
+      document.getElementById('modalProdImg').src = img;
+      document.getElementById('modalProdShop').textContent = shop;
+      document.getElementById('modalProdCity').textContent = city;
+      document.getElementById('modalProdRating').textContent = rating;
+      document.getElementById('modalProdSold').textContent = sold;
+      document.getElementById('productModal').classList.remove('hidden');
+    }
+
+    function closeProductModal() { document.getElementById('productModal').classList.add('hidden'); }
+
+    function addToCartFromModal() {
+      cartCount++;
+      const badge = document.getElementById('cartBadge');
+      badge.textContent = cartCount;
+      badge.classList.remove('animate-cart-pop');
+      void badge.offsetWidth;
+      badge.classList.add('animate-cart-pop');
+      closeProductModal();
+      showToast('Produk ditambahkan ke keranjang!');
+    }
+
+    function quickAddCart(name) {
+      cartCount++;
+      const badge = document.getElementById('cartBadge');
+      badge.textContent = cartCount;
+      badge.classList.remove('animate-cart-pop');
+      void badge.offsetWidth;
+      badge.classList.add('animate-cart-pop');
+      showToast(`${name} ditambahkan ke keranjang!`);
+    }
+
+    function toggleWishlist(btn, name) {
+      const liked = btn.classList.toggle('liked');
+      const icon = btn.querySelector('i');
+      if (liked) {
+        icon.className = 'fa-solid fa-heart';
+        showToast(`${name} disimpan ke Wishlist`);
+      } else {
+        icon.className = 'fa-regular fa-heart';
+        showToast(`${name} dihapus dari Wishlist`);
+      }
+    }
+
+    /* Kategori Produk Grid 2 Data & Filter */
+    const categoryProducts = [
+      { title: 'Paket Snack & Keripik Renyah 250g', price: 'Rp19.000', original: 'Rp35.000', discount: '46%', cat: 'Makanan', shop: 'Wmart Makanan', city: 'Banda Aceh', rating: '4.9', sold: '3rb+', img: 'https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=400&q=80' },
+      { title: 'Biskuit Mentega Klasik Kaleng 400g', price: 'Rp31.000', original: 'Rp49.000', discount: '37%', cat: 'Makanan', shop: 'Wmart Makanan', city: 'Banda Aceh', rating: '4.9', sold: '730+', img: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=400&q=80' },
+      { title: 'Kopi Arabika Gayo Premium 250g', price: 'Rp58.000', original: 'Rp72.000', discount: '19%', cat: 'Minuman', shop: 'Wmart Minuman', city: 'Banda Aceh', rating: '5.0', sold: '120+', img: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=400&q=80' },
+      { title: 'Air Mineral Pegunungan Dus 24x600ml', price: 'Rp46.000', original: 'Rp54.000', discount: '15%', cat: 'Minuman', shop: 'Wmart Minuman', city: 'Banda Aceh', rating: '4.9', sold: '4,8rb+', img: 'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=400&q=80' },
+      { title: 'Beras Ramos Super Wangi 5kg', price: 'Rp64.500', original: 'Rp89.000', discount: '28%', cat: 'Dapur & Bahan', shop: 'Wmart Dapur', city: 'Banda Aceh', rating: '4.9', sold: '1,4rb+', img: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=80' },
+      { title: 'Minyak Goreng & Bumbu Dapur 2L', price: 'Rp32.000', original: 'Rp48.000', discount: '33%', cat: 'Dapur & Bahan', shop: 'Wmart Dapur', city: 'Medan', rating: '4.9', sold: '1,8rb+', img: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=400&q=80' },
+      { title: 'Susu Formula Pertumbuhan 800g', price: 'Rp145.000', original: 'Rp172.000', discount: '16%', cat: 'Ibu & Anak', shop: 'Wmart Kids', city: 'Banda Aceh', rating: '4.9', sold: '610+', img: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=400&q=80' },
+      { title: 'Popok Bayi Lembut Extra Dry L40', price: 'Rp89.000', original: 'Rp110.000', discount: '19%', cat: 'Ibu & Anak', shop: 'Wmart Kids', city: 'Medan', rating: '4.8', sold: '950+', img: 'https://images.unsplash.com/photo-1584839637437-4340747d3b43?auto=format&fit=crop&w=400&q=80' },
+      { title: 'Detergen Cair Konsentrat 1.5L', price: 'Rp23.500', original: 'Rp38.000', discount: '38%', cat: 'Kesehatan & Kebersihan', shop: 'Wmart Clean', city: 'Medan', rating: '4.9', sold: '920+', img: 'https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=400&q=80' },
+      { title: 'Tisu Wajah Lembut 3 Ply (Pack 4)', price: 'Rp33.000', original: 'Rp42.000', discount: '21%', cat: 'Kesehatan & Kebersihan', shop: 'Wmart Clean', city: 'Banda Aceh', rating: '4.9', sold: '3,6rb+', img: 'https://images.unsplash.com/photo-1584556812952-905ffd0c611a?auto=format&fit=crop&w=400&q=80' },
+      { title: 'Botol Minum Vacuum Stainless 750ml', price: 'Rp79.000', original: 'Rp115.000', discount: '31%', cat: 'Kebutuhan Rumah', shop: 'Wmart Home', city: 'Medan', rating: '4.9', sold: '210+', img: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=400&q=80' },
+      { title: 'Lampu LED Hemat Energi 12W (Pack 2)', price: 'Rp44.000', original: 'Rp58.000', discount: '24%', cat: 'Kebutuhan Rumah', shop: 'Wmart Home', city: 'Banda Aceh', rating: '4.8', sold: '540+', img: 'https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?auto=format&fit=crop&w=400&q=80' },
+      { title: 'Serum Wajah Vitamin C Brightening 30ml', price: 'Rp65.000', original: 'Rp89.000', discount: '27%', cat: 'Perawatan Diri', shop: 'Wmart Beauty', city: 'Banda Aceh', rating: '4.8', sold: '145+', img: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=400&q=80' },
+      { title: 'Lotion Pelembap Aloe Vera 300ml', price: 'Rp26.000', original: 'Rp42.000', discount: '38%', cat: 'Perawatan Diri', shop: 'Wmart Beauty', city: 'Banda Aceh', rating: '4.8', sold: '510+', img: 'https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=400&q=80' },
+      { title: 'Dry Food Kucing Salmon 1.2kg', price: 'Rp54.000', original: 'Rp68.000', discount: '21%', cat: 'Makanan Hewan', shop: 'Wmart Pet', city: 'Banda Aceh', rating: '5.0', sold: '420+', img: 'https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=400&q=80' },
+      { title: 'Vitamin C 1000mg & Zinc (30 Tablet)', price: 'Rp62.000', original: 'Rp78.000', discount: '21%', cat: 'Obat-obatan', shop: 'Wmart Med', city: 'Banda Aceh', rating: '4.9', sold: '780+', img: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=400&q=80' },
+      { title: 'Organizer Meja Minimalis Multifungsi', price: 'Rp39.000', original: 'Rp55.000', discount: '29%', cat: 'Lainnya', shop: 'Wmart Plus', city: 'Medan', rating: '4.8', sold: '310+', img: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=400&q=80' }
+    ];
+
+    function renderCategoryGrid(categoryName) {
+      const grid = document.getElementById('categoryGrid2');
+      const items = categoryName === 'Semua'
+        ? categoryProducts
+        : categoryProducts.filter((p) => p.cat === categoryName);
+
+      grid.innerHTML = items.map((p, i) => `
+        <article class="cat-grid-card" style="animation-delay:${Math.min(i * 0.04, 0.28)}s;" onclick="openProductModal('${p.title.replace(/'/g, "\\'")}', '${p.price}', '${p.original}', '${p.discount}', '${p.img}', '${p.shop}', '${p.city}', '${p.rating}', '${p.sold}')">
+          <div class="cat-grid-img-wrap">
+            <img class="cat-grid-img" src="${p.img}" alt="${p.title}" loading="lazy" />
+            <span class="cat-grid-disc">-${p.discount}</span>
+            <button type="button" class="cat-grid-wish" aria-label="Favorit" onclick="event.stopPropagation(); toggleWishlist(this, '${p.title.replace(/'/g, "\\'")}')">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+          </div>
+          <div class="cat-grid-body">
+            <div>
+              <div class="cat-grid-tag">${p.cat}</div>
+              <h4 class="cat-grid-title">${p.title}</h4>
+            </div>
+            <div class="cat-grid-bottom">
+              <div>
+                <div class="cat-grid-price">${p.price}</div>
+                <div class="cat-grid-meta"><i class="fa-solid fa-star" style="color:#FBBF24;"></i> ${p.rating} • ${p.sold}</div>
+              </div>
+              <button type="button" class="cat-grid-add" aria-label="Tambah ke keranjang" onclick="event.stopPropagation(); quickAddCart('${p.title.replace(/'/g, "\\'")}')">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function setActiveCategoryTab(categoryName, btnEl) {
+      const targetBtn = btnEl || document.querySelector(`#categoryTabsTrack .cat-tab-btn[data-cat="${categoryName}"]`);
+      document.querySelectorAll('#categoryTabsTrack .cat-tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn === targetBtn || btn.dataset.cat === categoryName);
+      });
+
+      // Otomatis geser tab menu ke tengah agar tab di ujung selalu terlihat
+      if (targetBtn) {
+        targetBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+
+      renderCategoryGrid(categoryName);
+    }
+
+    function selectCategoryFromQuick(categoryName) {
+      const targetBtn = document.querySelector(`#categoryTabsTrack .cat-tab-btn[data-cat="${categoryName}"]`);
+      setActiveCategoryTab(categoryName, targetBtn);
+      const section = document.getElementById('categoryCatalogSection');
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      showToast(`Menampilkan kategori ${categoryName}`);
+    }
+
+      // Deteksi status sticky pada tab menu kategori (lebih akurat dengan sentinel)
+    const categoryTabsSticky = document.getElementById('categoryTabsSticky');
+    if (categoryTabsSticky) {
+      const sentinel = document.createElement('div');
+      sentinel.style.height = '1px';
+      sentinel.style.marginBottom = '-1px';
+      sentinel.style.pointerEvents = 'none';
+      categoryTabsSticky.parentNode.insertBefore(sentinel, categoryTabsSticky);
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            const isStuck = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
+            categoryTabsSticky.classList.toggle('is-stuck', isStuck);
+          },
+          { threshold: [0] }
+        );
+        io.observe(sentinel);
+      } else {
+        const updateStickyState = () => {
+          const rect = sentinel.getBoundingClientRect();
+          categoryTabsSticky.classList.toggle('is-stuck', rect.top < 0);
+        };
+        window.addEventListener('scroll', updateStickyState, { passive: true });
+        updateStickyState();
+      }
+    }
+
+
+    function positionNavIndicator(activeBtn) {
+      const indicator = document.getElementById('navIndicator');
+      const rect = activeBtn.getBoundingClientRect();
+      const parentRect = activeBtn.parentElement.getBoundingClientRect();
+      const width = 40;
+      const left = (rect.left - parentRect.left) + (rect.width - width) / 2;
+      indicator.style.width = `${width}px`;
+      indicator.style.transform = `translateX(${left}px)`;
+    }
+
+    function setActiveTab(btn, label) {
+      document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      positionNavIndicator(btn);
+      showToast(`Membuka ${label}`);
+    }
+
+    const rewardTiers = [
+      { key: 'bronze', label: 'Bronze', coupons: '12 Kupon', icon: 'fa-shield-halved' },
+      { key: 'silver', label: 'Silver', coupons: '24 Kupon', icon: 'fa-medal' },
+      { key: 'gold', label: 'Gold', coupons: '48 Kupon', icon: 'fa-crown' },
+      { key: 'platinum', label: 'Platinum', coupons: '99 Kupon', icon: 'fa-gem' }
+    ];
+    let currentTierIndex = 2;
+    let currentTier = rewardTiers[currentTierIndex];
+
+    const promoSlides = [
+      { badge: 'MEMBER VIP', title: 'Raih Keuntungan Jadi Member', sub: 'Diskon & voucher eksklusif', bg: 'linear-gradient(145deg, #991B1B 0%, #E11D48 100%)' },
+      { badge: 'HEMAT 70%', title: 'Taburan Voucher Belanja', sub: 'Gratis ongkir tiap hari', bg: 'linear-gradient(145deg, #065F46 0%, #10B981 100%)' },
+      { badge: 'FLASH DEAL', title: 'Diskon Kilat Khusus Member', sub: 'Harga spesial serba hemat', bg: 'linear-gradient(145deg, #9A3412 0%, #F97316 100%)' },
+      { badge: 'PRIVILEGE', title: 'Akses Promo Lebih Awal', sub: 'Poin ganda setiap transaksi', bg: 'linear-gradient(145deg, #1E3A8A 0%, #1E90FF 100%)' },
+      { badge: 'SWEET DEAL', title: 'Cashback Spesial Pilihan', sub: 'Klaim kupon instan di kasir', bg: 'linear-gradient(145deg, #9D174D 0%, #EC4899 100%)' },
+      { badge: 'GOLD BONUS', title: 'Hadiah Ulang Tahun & Poin', sub: 'Naikkan tier makin untung', bg: 'linear-gradient(145deg, #92400E 0%, #EAB308 100%)' }
+    ];
+    let promoIndex = 0;
+    let promoPhase = 'svg';
+
+    function getWitchCatStyleSvg(styleIdx) {
+      const palettes = [
+        { fur: '#FFF7ED', hat: '#4C1D95', cape: '#E11D48', accent: '#FDE047', wand: '#FEF08A' },
+        { fur: '#F8FAFC', hat: '#065F46', cape: '#10B981', accent: '#A7F3D0', wand: '#FDE047' },
+        { fur: '#FFEDD5', hat: '#7C2D12', cape: '#F97316', accent: '#FDE047', wand: '#FFFFFF' },
+        { fur: '#EFF6FF', hat: '#1E3A8A', cape: '#00BFFF', accent: '#BAE6FD', wand: '#FDE047' },
+        { fur: '#FDF2F8', hat: '#831843', cape: '#EC4899', accent: '#FBCFE8', wand: '#FEF08A' },
+        { fur: '#FEFCE8', hat: '#78350F', cape: '#EAB308', accent: '#FEF08A', wand: '#FFFFFF' }
+      ];
+      const p = palettes[styleIdx % palettes.length];
+      const mode = styleIdx % 3;
+
+      const propSvg = mode === 0
+        ? `<g class="promo-svg-gift">
+             <rect x="66" y="45" width="22" height="18" rx="4" fill="#FFFFFF"/>
+             <rect x="75" y="45" width="4" height="18" fill="${p.cape}"/>
+             <rect x="64" y="42" width="26" height="5" rx="2" fill="${p.accent}"/>
+           </g>`
+        : mode === 1
+        ? `<g class="promo-svg-gift">
+             <circle cx="78" cy="53" r="11" fill="${p.accent}" stroke="#0F172A" stroke-width="1.5"/>
+             <text x="78" y="57" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="900">%</text>
+           </g>`
+        : `<g class="promo-svg-gift">
+             <rect x="64" y="45" width="28" height="16" rx="4" fill="#FFFFFF" stroke="${p.hat}" stroke-width="1.5"/>
+             <text x="78" y="56" text-anchor="middle" fill="${p.hat}" font-size="7.5" font-weight="900">VIP</text>
+           </g>`;
+
+      return `
+        <svg viewBox="0 0 104 76" width="98" height="72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle class="promo-svg-spark" cx="14" cy="18" r="2.6" fill="${p.accent}"/>
+          <circle class="promo-svg-spark" cx="92" cy="16" r="2.8" fill="#FFFFFF"/>
+          <path class="witch-wand-star" d="M84 14 L86 19 L91 21 L86 23 L84 28 L82 23 L77 21 L82 19 Z" fill="${p.wand}"/>
+
+          <g class="witch-cat-body">
+            <path class="witch-cape" d="M26 48 Q46 42 64 50 L70 70 L20 70 Z" fill="${p.cape}" opacity="0.92"/>
+            <ellipse cx="45" cy="57" rx="15" ry="13" fill="${p.fur}" stroke="#0F172A" stroke-width="2"/>
+            <path d="M31 35 L27 21 L40 30 Z" fill="${p.fur}" stroke="#0F172A" stroke-width="2"/>
+            <path d="M59 35 L63 21 L50 30 Z" fill="${p.fur}" stroke="#0F172A" stroke-width="2"/>
+            <ellipse cx="45" cy="40" rx="16" ry="13.5" fill="${p.fur}" stroke="#0F172A" stroke-width="2"/>
+            <circle cx="39" cy="41" r="2.3" fill="#0F172A"/>
+            <circle cx="51" cy="41" r="2.3" fill="#0F172A"/>
+            <circle cx="38.2" cy="40.2" r="0.8" fill="#FFFFFF"/>
+            <circle cx="50.2" cy="40.2" r="0.8" fill="#FFFFFF"/>
+            <ellipse cx="34.5" cy="45" rx="2.8" ry="1.6" fill="#FB7185" opacity="0.75"/>
+            <ellipse cx="55.5" cy="45" rx="2.8" ry="1.6" fill="#FB7185" opacity="0.75"/>
+            <path d="M43 45 L47 45 L45 47.5 Z" fill="#F43F5E"/>
+            <g transform="rotate(${(styleIdx % 2 === 0 ? -7 : 6)} 45 27)">
+              <path d="M29 29 L45 5 L61 29 Z" fill="${p.hat}" stroke="#0F172A" stroke-width="1.8"/>
+              <rect x="33" y="24" width="24" height="4" rx="1.5" fill="${p.accent}"/>
+              <ellipse cx="45" cy="30" rx="23" ry="5.5" fill="${p.hat}" stroke="#0F172A" stroke-width="1.8"/>
+            </g>
+            <line x1="59" y1="54" x2="82" y2="23" stroke="#FEF08A" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          ${propSvg}
+        </svg>
+      `;
+    }
+
+    function applyPromoVisual() {
+      const card = document.getElementById('promoShowcaseCard');
+      const svgLayer = document.getElementById('promoSvgLayer');
+      const textLayer = document.getElementById('promoTextLayer');
+      const mascotSlot = document.getElementById('witchCatMascotSlot');
+      const item = promoSlides[promoIndex];
+
+      card.style.background = item.bg;
+      if (mascotSlot) {
+        mascotSlot.innerHTML = getWitchCatStyleSvg(promoIndex);
+      }
+      document.getElementById('promoBadge').textContent = item.badge;
+      document.getElementById('promoTitle').textContent = item.title;
+      document.getElementById('promoSub').textContent = item.sub;
+
+      if (promoPhase === 'svg') {
+        svgLayer.classList.remove('hidden-layer');
+        textLayer.classList.remove('active-layer');
+      } else {
+        svgLayer.classList.add('hidden-layer');
+        textLayer.classList.add('active-layer');
+      }
+    }
+
+    setInterval(() => {
+      if (isMemberRegistered) return;
+      const card = document.getElementById('promoShowcaseCard');
+      card.classList.add('fade-out');
+      setTimeout(() => {
+        if (promoPhase === 'svg') {
+          promoPhase = 'text';
+        } else {
+          promoPhase = 'svg';
+          promoIndex = (promoIndex + 1) % promoSlides.length;
+        }
+        applyPromoVisual();
+        card.classList.remove('fade-out');
+      }, 320);
+    }, 3200);
+
+    let isMemberRegistered = false;
+    let memberProfile = {
+      name: 'Tamu Wmart',
+      id: 'WM-GOLD-8842'
+    };
+
+    function renderRewardTier() {
+      currentTier = rewardTiers[currentTierIndex];
+      const box = document.getElementById('rewardTierCard');
+      box.className = `reward-gold-box tier-${currentTier.key}`;
+      document.getElementById('rewardTierIcon').className = `fa-solid ${currentTier.icon}`;
+      document.getElementById('rewardTierLabel').textContent = currentTier.label;
+      document.getElementById('rewardTierCoupons').textContent = currentTier.coupons;
+    }
+
+    function cycleRewardTierDemo() {
+      currentTierIndex = (currentTierIndex + 1) % rewardTiers.length;
+      if (!isMemberRegistered) isMemberRegistered = true;
+      renderRewardTier();
+      renderMemberCard();
+      showToast(`Tier Rewards diubah ke ${currentTier.label}`);
+    }
+
+    function renderMemberCard() {
+      const pill = document.getElementById('memberStatusPill');
+      const nameEl = document.getElementById('memberNameText');
+      const idEl = document.getElementById('memberIdText');
+      const regBtn = document.getElementById('memberRegisterBtn');
+      const stateLabel = document.getElementById('memberStateLabel');
+      const promoCard = document.getElementById('promoShowcaseCard');
+      const rewardCard = document.getElementById('rewardTierCard');
+
+      renderRewardTier();
+
+      if (isMemberRegistered) {
+        promoCard.style.display = 'none';
+        rewardCard.style.display = 'flex';
+        pill.textContent = `${currentTier.label.toUpperCase()} ACTIVE`;
+        nameEl.textContent = memberProfile.name;
+        idEl.textContent = `ID: ${memberProfile.id}`;
+        regBtn.style.display = 'none';
+        stateLabel.textContent = `Terdaftar (${currentTier.label})`;
+      } else {
+        promoCard.style.display = 'flex';
+        rewardCard.style.display = 'none';
+        applyPromoVisual();
+        pill.textContent = 'Belum Daftar';
+        nameEl.textContent = 'Tamu Wmart';
+        idEl.textContent = 'Aktifkan keanggotaan member';
+        regBtn.style.display = 'inline-flex';
+        stateLabel.textContent = 'Belum Terdaftar';
+      }
+    }
+
+    function openMemberModal() { document.getElementById('memberModal').classList.remove('hidden'); }
+    function closeMemberModal() { document.getElementById('memberModal').classList.add('hidden'); }
+
+    function submitMemberRegistration() {
+      const nameInput = document.getElementById('memberInputName').value.trim();
+      const phoneInput = document.getElementById('memberInputPhone').value.trim();
+      if (!nameInput) {
+        showToast('Masukkan nama lengkap terlebih dahulu');
+        return;
+      }
+      memberProfile.name = nameInput;
+      memberProfile.id = 'WM-' + String(Math.floor(100000 + Math.random() * 900000));
+      isMemberRegistered = true;
+      renderMemberCard();
+      closeMemberModal();
+      showToast(`Selamat ${memberProfile.name}, Member Card aktif!`);
+      if (phoneInput) {
+        setTimeout(() => showToast(`Info aktivasi dikirim ke ${phoneInput}`), 900);
+      }
+    }
+
+    function handleMemberCardClick() {
+      if (!isMemberRegistered) {
+        openMemberModal();
+      } else {
+        showToast(`Member Card ${memberProfile.name} (${memberProfile.id}) aktif`);
+      }
+    }
+
+    function toggleMemberDemoState() {
+      isMemberRegistered = !isMemberRegistered;
+      renderMemberCard();
+      showToast(isMemberRegistered ? 'Mode demo: Member Terdaftar' : 'Mode demo: Belum Terdaftar');
+    }
+
+    renderMemberCard();
+    renderCategoryGrid('Semua');
+    buildPromoLoopSlides();
+
+    window.addEventListener('load', () => {
+      const activeBtn = document.querySelector('.nav-btn.active');
+      if (activeBtn) positionNavIndicator(activeBtn);
+      updatePromoSpacerPadding();
+      centerPromoSlot(promoActiveSlot, 'auto');
+      updatePromoCoverflow();
+    });
+
+    window.addEventListener('resize', () => {
+      const activeBtn = document.querySelector('.nav-btn.active');
+      if (activeBtn) positionNavIndicator(activeBtn);
+      updatePromoSpacerPadding();
+      centerPromoSlot(promoActiveSlot, 'auto');
+      updatePromoCoverflow();
+    });
+  </script>
+</body>
+</html>
